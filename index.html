@@ -16,7 +16,33 @@
   "@context": "https://schema.org",
   "@type": "LocalBusiness",
   "name": "Commonwealth Cards",
-  "description": "Sports cards, Pokémon, TCG, and collectibles in Stafford, VA, plus grading submissions with no markup on grading fees.",
+  "description": "Sports cards, Pokémon, TCG, and collectibles in Stafford, VA, minutes from MCB Quantico, plus grading submissions with no markup on grading fees.",
+  "areaServed": [
+    {
+      "@type": "City",
+      "name": "Quantico",
+      "containedInPlace": {
+        "@type": "State",
+        "name": "Virginia"
+      }
+    },
+    {
+      "@type": "City",
+      "name": "Triangle",
+      "containedInPlace": {
+        "@type": "State",
+        "name": "Virginia"
+      }
+    },
+    {
+      "@type": "City",
+      "name": "Stafford",
+      "containedInPlace": {
+        "@type": "State",
+        "name": "Virginia"
+      }
+    }
+  ],
   "url": "https://commonwealthcards.com/",
   "telephone": "+15409409107",
   "address": {
@@ -253,6 +279,17 @@
       font-size: 1.13rem;
       max-width: 720px;
       margin: 0 auto 30px;
+    }
+
+    .hero p a {
+      color: var(--blue-bright);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      white-space: nowrap;
+    }
+
+    .hero p a:hover {
+      color: white;
     }
 
     .hero-actions {
@@ -669,6 +706,43 @@
 
       .footer-grid {
         grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    @media (max-width: 1120px) {
+      .nav-links {
+        position: absolute;
+        top: 80px;
+        left: 0;
+        right: 0;
+        padding: 20px;
+        display: none;
+        flex-direction: column;
+        align-items: stretch;
+        background: var(--black-soft);
+        border-bottom: 1px solid var(--line);
+        max-height: calc(100dvh - 80px);
+        overflow-y: auto;
+      }
+
+      .nav-links.open {
+        display: flex;
+      }
+
+      .nav-links a {
+        width: 100%;
+        display: flex;
+        align-items: center;
+        padding: 12px 4px;
+        border-bottom: 1px solid var(--line);
+      }
+
+      .menu-button {
+        display: block;
+      }
+
+      .brand-copy {
+        display: none;
       }
     }
 
@@ -1104,6 +1178,7 @@
         <a href="#shows">Upcoming Shows</a>
         <a href="#bio">Bio</a>
         <a href="#contact">Contact</a>
+        <a href="quantico.html">Quantico</a>
       </nav>
 
       <button
@@ -1138,6 +1213,7 @@
           <p>
             Discover Pokémon, sports cards, graded slabs, sealed products,
             trade nights, and collectible shows built for the hobby community.
+            The shop is in Stafford, <a href="quantico.html">minutes from MCB Quantico</a>.
           </p>
 
           <div class="hero-actions">
@@ -1479,6 +1555,7 @@
         <a href="#grading">Grading</a>
         <a href="#trade-night">Trade Night</a>
         <a href="#shows">Upcoming Shows</a>
+        <a href="quantico.html">Card Shop near Quantico</a>
       </div>
 
       <div>
