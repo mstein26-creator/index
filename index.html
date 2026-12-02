@@ -41,6 +41,54 @@
         "@type": "State",
         "name": "Virginia"
       }
+    },
+    {
+      "@type": "City",
+      "name": "Fredericksburg",
+      "containedInPlace": {
+        "@type": "State",
+        "name": "Virginia"
+      }
+    },
+    {
+      "@type": "City",
+      "name": "Woodbridge",
+      "containedInPlace": {
+        "@type": "State",
+        "name": "Virginia"
+      }
+    },
+    {
+      "@type": "City",
+      "name": "Dumfries",
+      "containedInPlace": {
+        "@type": "State",
+        "name": "Virginia"
+      }
+    },
+    {
+      "@type": "Place",
+      "name": "Aquia Harbour",
+      "containedInPlace": {
+        "@type": "City",
+        "name": "Stafford",
+        "containedInPlace": {
+          "@type": "State",
+          "name": "Virginia"
+        }
+      }
+    },
+    {
+      "@type": "Place",
+      "name": "North Stafford",
+      "containedInPlace": {
+        "@type": "City",
+        "name": "Stafford",
+        "containedInPlace": {
+          "@type": "State",
+          "name": "Virginia"
+        }
+      }
     }
   ],
   "url": "https://commonwealthcards.com/",
@@ -84,6 +132,54 @@
 }
   </script>
 
+<!--
+    MONTHLY TRADE NIGHT UPDATE
+    Current event: Friday, December 18, 2026, 6:00-10:00 PM America/New_York.
+    startDate 2026-12-18T18:00:00-05:00
+    endDate 2026-12-18T22:00:00-05:00
+    Flyer: trade-night-dec18.jpg
+
+    When the date changes, update every item so the visible copy and the schema match:
+      1. Event JSON-LD in index.html (startDate, endDate, description, image).
+      2. The visible Trade Night section in index.html (date, time, flyer, detail lines).
+      3. trade-night.html: Event JSON-LD, visible date and time, flyer, and FAQ.
+      4. This exact sentence, in the FAQ answer and its FAQPage JSON-LD:
+         "The next Trade Night is Friday, December 18, 2026, 6 to 10 PM."
+         Files: quantico.html, fredericksburg.html, woodbridge.html,
+         dumfries.html, aquia-harbour.html
+  -->
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Event",
+  "name": "Trade Night at Commonwealth Cards",
+  "description": "Bring your binders, slabs, singles, and sealed products. Food and drinks are included. The first 24 people to attend get a free pack. Free to attend.",
+  "startDate": "2026-12-18T18:00:00-05:00",
+  "endDate": "2026-12-18T22:00:00-05:00",
+  "eventStatus": "https://schema.org/EventScheduled",
+  "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+  "isAccessibleForFree": true,
+  "image": "https://commonwealthcards.com/trade-night-dec18.jpg",
+  "url": "https://commonwealthcards.com/trade-night.html",
+  "location": {
+    "@type": "Place",
+    "name": "Commonwealth Cards",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "3619 Richmond Hwy, Ste 125",
+      "addressLocality": "Stafford",
+      "addressRegion": "VA",
+      "postalCode": "22554",
+      "addressCountry": "US"
+    }
+  },
+  "organizer": {
+    "@type": "Organization",
+    "name": "Commonwealth Cards",
+    "url": "https://commonwealthcards.com"
+  }
+}
+  </script>
 
   <style>
     :root {
@@ -1153,6 +1249,189 @@
       }
     }
 
+
+    .footer-signup {
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: linear-gradient(145deg, rgba(15, 26, 45, 0.95), rgba(5, 10, 18, 0.98));
+      box-shadow: var(--shadow);
+      padding: 22px 24px 24px;
+      margin-bottom: 36px;
+    }
+
+    .footer-signup h2,
+    .sell-callout h2 {
+      font-size: clamp(1.6rem, 3vw, 2.15rem);
+      letter-spacing: -0.6px;
+      line-height: 1.15;
+      margin-bottom: 8px;
+    }
+
+    .footer-signup > p,
+    .sell-callout .sell-copy,
+    .signup-note {
+      color: var(--muted);
+      max-width: 680px;
+    }
+
+    .signup-note {
+      margin-top: 12px;
+      font-size: 0.92rem;
+    }
+
+    .signup-form {
+      display: grid;
+      grid-template-columns: minmax(0, 200px) minmax(180px, 1fr) auto;
+      gap: 12px;
+      align-items: end;
+    }
+
+    .footer-signup .signup-form {
+      margin-top: 18px;
+    }
+
+    .signup-panel {
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: linear-gradient(145deg, rgba(15, 26, 45, 0.95), rgba(5, 10, 18, 0.98));
+      box-shadow: var(--shadow);
+      padding: 28px;
+    }
+
+    .signup-field {
+      display: grid;
+      gap: 6px;
+      min-width: 0;
+    }
+
+    .signup-field span {
+      color: var(--silver);
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.3px;
+    }
+
+    .signup-field em {
+      color: var(--muted);
+      font-style: normal;
+      font-weight: 700;
+    }
+
+    .signup-form input[type="email"],
+    .signup-form input[type="text"] {
+      width: 100%;
+      min-height: 50px;
+      border-radius: 12px;
+      border: 1px solid var(--line);
+      background: rgba(2, 4, 9, 0.72);
+      color: white;
+      padding: 0 14px;
+      font-size: 16px;
+    }
+
+    .signup-form input::placeholder {
+      color: #738198;
+    }
+
+    .signup-form input:focus-visible,
+    .primary-button:focus-visible,
+    .secondary-button:focus-visible,
+    .menu-button:focus-visible {
+      outline: 2px solid var(--blue-bright);
+      outline-offset: 2px;
+    }
+
+    .signup-form input:-webkit-autofill {
+      -webkit-text-fill-color: #ffffff;
+      caret-color: #ffffff;
+      box-shadow: 0 0 0 1000px #0b1220 inset;
+    }
+
+    .signup-form .primary-button {
+      min-width: 128px;
+    }
+
+    .sell-callout {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 28px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: linear-gradient(145deg, rgba(15, 26, 45, 0.95), rgba(5, 10, 18, 0.98));
+      box-shadow: var(--shadow);
+      padding: 32px;
+    }
+
+    .sell-callout .primary-button {
+      flex: 0 0 auto;
+    }
+
+    .text-link {
+      color: var(--blue-bright);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .text-link:hover {
+      color: white;
+    }
+
+    .footer-grid a[aria-current="page"] {
+      color: var(--blue-bright);
+    }
+
+    .step-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .step-num {
+      color: var(--blue-bright);
+      font-weight: 900;
+      letter-spacing: 1.2px;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+
+    .bring-list {
+      display: grid;
+      gap: 10px;
+      margin-top: 14px;
+      padding: 0;
+      list-style: none;
+      color: var(--silver);
+      font-weight: 700;
+    }
+
+    @media (max-width: 900px) {
+      .signup-form {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .signup-form .primary-button {
+        grid-column: 1 / -1;
+      }
+    }
+
+    @media (max-width: 800px) {
+      .step-grid,
+      .sell-callout,
+      .signup-form {
+        grid-template-columns: 1fr;
+      }
+
+      .sell-callout {
+        display: grid;
+      }
+
+      .sell-callout .primary-button,
+      .signup-form .primary-button {
+        width: 100%;
+      }
+    }
   </style>
 </head>
 
@@ -1174,11 +1453,11 @@
       <nav class="nav-links" id="navLinks">
         <a href="#collections">Collections</a>
         <a href="#grading">Grading</a>
-        <a href="#trade-night">Trade Night</a>
+        <a href="trade-night.html">Trade Night</a>
         <a href="#shows">Upcoming Shows</a>
+        <a href="sell-your-cards.html">Sell</a>
         <a href="#bio">Bio</a>
         <a href="#contact">Contact</a>
-        <a href="quantico.html">Quantico</a>
       </nav>
 
       <button
@@ -1296,6 +1575,19 @@
       </div>
     </section>
 
+    <section id="sell">
+      <div class="container">
+        <div class="sell-callout">
+          <div>
+            <p class="eyebrow">WE BUY</p>
+            <h2>Sell your cards.</h2>
+            <p class="sell-copy">Singles, collections, sealed product, and graded slabs across Pokémon, sports, Star Wars, Marvel, Disney, Magic, and One Piece. Bring them in during store hours. We look them over and make an offer.</p>
+          </div>
+          <a class="primary-button" href="sell-your-cards.html">Sell Your Cards</a>
+        </div>
+      </div>
+    </section>
+
     <section id="grading">
       <div class="container">
         <div class="section-heading">
@@ -1320,7 +1612,7 @@
         <div class="section-heading">
           <div>
             <p class="eyebrow">COMMUNITY EVENT</p>
-            <h2>Commonwealth Cards Trade Night</h2>
+            <h2>Trade Night at Commonwealth Cards</h2>
           </div>
 
           <p>
@@ -1349,10 +1641,12 @@
                 <span>📍 <a href="https://www.google.com/maps/dir/?api=1&amp;destination=Commonwealth+Cards%2C+3619+Richmond+Hwy+Ste+125%2C+Stafford%2C+VA+22554" target="_blank" rel="noopener noreferrer">Location: 3619 Richmond Hwy, Suite 125, Stafford, VA 22554</a></span>
                 <span> Right next to Micropieces</span>
                 <span>📅 Date: Friday, December 18, 2026</span>
-                <span>🕒 Time: 6 - 10pm</span>
-                <span>🍕 Food and drinks provided</span>
-                <span>🎁 Free pack for the first 24 people to attend</span>
+                <span>🕒 Time: 6:00-10:00 PM</span>
+                <span>🍕 Food and drinks are included</span>
+                <span>🎁 The first 24 people to attend get a free pack</span>
+                <span>🎟️ Free to attend</span>
                 <span>🤝 Family-friendly collector event</span>
+                <span>Regular Friday hours are 11 AM–8 PM. This Trade Night runs until 10:00 PM.</span>
               </div>
 
               <img
@@ -1363,7 +1657,10 @@
               >
             </div>
 
-            <a class="primary-button" href="#contact">Get Trade Night Updates</a>
+            <div class="contact-actions">
+            <a class="primary-button" href="trade-night.html">Trade Night Details</a>
+            <a class="secondary-button" href="#signup">Get Trade Night Updates</a>
+          </div>
           </article>
 
           <aside class="event-list" id="shows">
@@ -1374,7 +1671,7 @@
               <div class="show-date">12/18/26</div>
               <div>
                 <h4>Commonwealth Cards Trade Night</h4>
-                <p>Fri 6 - 10pm • Free pack for the first 24</p>
+                <p>Fri 6:00-10:00 PM • Free pack for the first 24</p>
               </div>
             </div>
 
@@ -1402,6 +1699,42 @@
               </div>
             </div>
           </aside>
+        </div>
+      </div>
+    </section>
+
+    <section id="signup">
+      <div class="container">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">EMAIL LIST</p>
+            <h2>New releases and Trade Nights.</h2>
+          </div>
+          <p>
+            A short email when new product lands, and when the next Trade Night is on the calendar.
+          </p>
+        </div>
+
+        <div class="signup-panel">
+          <form class="signup-form" method="POST" action="" aria-label="Email signup for new releases and Trade Nights">
+            <!-- Recipient address is set in signup.js. Change it there only. -->
+            <input type="hidden" name="_subject" value="New Commonwealth Cards email signup">
+            <input type="hidden" name="_next" value="https://commonwealthcards.com/thanks.html">
+            <input type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" style="display:none">
+            <label class="signup-field">
+              <span>First name <em>(optional)</em></span>
+              <input type="text" name="first_name" autocomplete="given-name" maxlength="80">
+            </label>
+            <label class="signup-field">
+              <span>Email</span>
+              <input type="email" name="email" required autocomplete="email" inputmode="email" autocapitalize="none" spellcheck="false" maxlength="200" placeholder="you@email.com">
+            </label>
+            <button class="primary-button" type="submit">Sign up</button>
+          </form>
+          <p class="signup-note">Shop news only: new releases and Trade Nights.</p>
+          <noscript>
+            <p class="signup-note">The email form on this page needs JavaScript. You can still reach the shop at <a class="text-link" href="tel:+15409409107">(540) 940-9107</a>.</p>
+          </noscript>
         </div>
       </div>
     </section>
@@ -1535,6 +1868,31 @@
   </main>
 
   <footer>
+    <div class="container">
+      <div class="footer-signup" id="email-signup">
+        <h2>New releases and Trade Nights</h2>
+        <p>Shop news by email. New product, and the next Trade Night.</p>
+        <form class="signup-form" method="POST" action="" aria-label="Footer email signup">
+            <!-- Recipient address is set in signup.js. Change it there only. -->
+            <input type="hidden" name="_subject" value="New Commonwealth Cards email signup">
+            <input type="hidden" name="_next" value="https://commonwealthcards.com/thanks.html">
+            <input type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" style="display:none">
+            <label class="signup-field">
+              <span>First name <em>(optional)</em></span>
+              <input type="text" name="first_name" autocomplete="given-name" maxlength="80">
+            </label>
+            <label class="signup-field">
+              <span>Email</span>
+              <input type="email" name="email" required autocomplete="email" inputmode="email" autocapitalize="none" spellcheck="false" maxlength="200" placeholder="you@email.com">
+            </label>
+            <button class="primary-button" type="submit">Sign up</button>
+          </form>
+        <noscript>
+            <p class="signup-note">The email form on this page needs JavaScript. You can still reach the shop at <a class="text-link" href="tel:+15409409107">(540) 940-9107</a>.</p>
+          </noscript>
+      </div>
+    </div>
+
     <div class="container footer-grid">
       <div>
         <img
@@ -1542,7 +1900,6 @@
           src="common-wealth-logo.jpg"
           alt="Commonwealth Cards"
         />
-
         <p>
           Sports cards, Pokémon, TCG, graded slabs, trade nights,
           card shows, and collectibles.
@@ -1551,18 +1908,21 @@
 
       <div>
         <h4>Explore</h4>
-        <a href="#collections">Collections</a>
-        <a href="#grading">Grading</a>
-        <a href="#trade-night">Trade Night</a>
-        <a href="#shows">Upcoming Shows</a>
-        <a href="quantico.html">Card Shop near Quantico</a>
+        <a href="/#collections">Collections</a>
+        <a href="/#grading">Grading</a>
+        <a href="/trade-night.html">Trade Night</a>
+        <a href="/#shows">Upcoming Shows</a>
+        <a href="/sell-your-cards.html">Sell Your Cards</a>
+        <a href="/#bio">Bio</a>
       </div>
 
       <div>
-        <h4>Commonwealth Cards</h4>
-        <a href="#bio">Bio</a>
-        <a href="#contact">Contact</a>
-        <a href="#contact">Contact Us</a>
+        <h4>Areas we serve</h4>
+        <a href="/quantico.html">Card Shop near Quantico</a>
+        <a href="/fredericksburg.html">Card Shop near Fredericksburg</a>
+        <a href="/woodbridge.html">Card Shop near Woodbridge</a>
+        <a href="/dumfries.html">Card Shop near Dumfries</a>
+        <a href="/aquia-harbour.html">Card Shop near Aquia Harbour</a>
       </div>
 
       <div>
@@ -1581,6 +1941,7 @@
     </div>
   </footer>
 
+  <script src="signup.js"></script>
   <script>
     const menuButton = document.getElementById("menuButton");
     const navLinks = document.getElementById("navLinks");
