@@ -1,0 +1,1720 @@
+<!--
+  ONLINE SHOP IS NOT FOR SALE YET.
+
+  SHOP_ENABLED in the script near the bottom of this file is false.
+  Leave it false until launch. While it is false, visitors only see the
+  "Online shop coming soon" page. The Shopify script is not inserted,
+  the catalog template is not mounted, and the browser does not request Shopify.
+
+  How to turn products on, in this order:
+
+  1. Collection handles. In <template id="shopify-catalog">, replace each
+     placeholder handle with the real handle from Shopify Admin,
+     Products, Collections. The handle is the slug in the collection URL.
+       placeholder-sealed-wax-pokemon-tcg   Sealed Wax: Pokémon & TCG
+       placeholder-sealed-wax-sports         Sealed Wax: Sports
+       placeholder-graded-cards              Graded Cards
+       placeholder-singles                   Singles
+       placeholder-misc                      Misc
+     The store domain is already set on shopify-store:
+     store-domain="https://dqi02z-jz.myshopify.com"
+     No public access token is set. Add public-access-token on shopify-store
+     only if you later need inventory counts, metafields, or customer accounts.
+
+  2. The switch. Set SHOP_ENABLED to true. That is the only switch.
+     It mounts the template and inserts this script:
+     https://cdn.shopify.com/storefront/web-components.js
+     Components used: shopify-store, shopify-context, shopify-list-context,
+     shopify-data, shopify-money, shopify-media, shopify-variant-selector,
+     and shopify-cart. Keep the script URL inside the SHOP_ENABLED check.
+
+  3. Checkout domain. Checkout is hosted by Shopify. Connect
+     shop.commonwealthcards.com in the Shopify admin and make it the
+     store's primary domain before launch. The checkout link inside
+     shopify-cart, and shopify-store buyNow(), then open on that subdomain.
+     This file does not hardcode a checkout URL.
+
+  4. List the page. Remove the noindex meta tag, add shop.html to the
+     header and footer navigation, and add it to sitemap.xml.
+
+  Trade Night copy on this page says Friday, December 18, 2026, 6 to 10 PM.
+  When that date changes, update it here too (see the note in index.html).
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Online Shop Coming Soon | Commonwealth Cards</title>
+  <meta
+    name="description"
+    content="The Commonwealth Cards online shop is coming soon. Nothing on this page is for sale yet. Visit the shop in Stafford, VA, or come to Trade Night."
+  />
+  <meta name="robots" content="noindex, follow" />
+  <link rel="canonical" href="https://commonwealthcards.com/shop.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Commonwealth Cards" />
+  <meta property="og:title" content="Online Shop Coming Soon | Commonwealth Cards" />
+  <meta
+    property="og:description"
+    content="The Commonwealth Cards online shop is coming soon. Nothing on this page is for sale yet. Visit the shop in Stafford, VA, or come to Trade Night."
+  />
+  <meta property="og:url" content="https://commonwealthcards.com/shop.html" />
+  <meta property="og:image" content="https://commonwealthcards.com/common-wealth-logo.jpg" />
+  <meta property="og:image:alt" content="Commonwealth Cards logo" />
+  <meta property="og:image:width" content="1626" />
+  <meta property="og:image:height" content="967" />
+  <meta property="og:locale" content="en_US" />
+
+  <style>
+    :root {
+      --black: #020409;
+      --black-soft: #080d16;
+      --blue: #087cff;
+      --blue-bright: #28a8ff;
+      --blue-deep: #0047b8;
+      --silver: #d8e2ee;
+      --white: #ffffff;
+      --muted: #a9b6c8;
+      --line: rgba(133, 181, 255, 0.2);
+      --shadow: 0 24px 60px rgba(0, 80, 255, 0.22);
+      --radius: 20px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-text-size-adjust: 100%;
+      text-size-adjust: 100%;
+      scroll-padding-top: 92px;
+    }
+
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      background:
+        radial-gradient(circle at 85% 8%, rgba(0, 119, 255, 0.12), transparent 22%),
+        radial-gradient(circle at 5% 45%, rgba(0, 82, 196, 0.1), transparent 25%),
+        var(--black);
+      color: var(--white);
+      line-height: 1.55;
+      min-width: 320px;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+      padding-left: env(safe-area-inset-left);
+      padding-right: env(safe-area-inset-right);
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    button {
+      font: inherit;
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    a {
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .container {
+      width: min(1180px, calc(100% - 32px));
+      margin: 0 auto;
+    }
+
+    .announcement {
+      padding: 10px 16px;
+      text-align: center;
+      background: linear-gradient(90deg, #0052c8, #19a0ff, #0052c8);
+      color: white;
+      font-weight: 900;
+      letter-spacing: 0.5px;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      border-bottom: 1px solid var(--line);
+      background: rgba(2, 4, 9, 0.94);
+      backdrop-filter: blur(14px);
+      padding-top: env(safe-area-inset-top);
+    }
+
+    .nav {
+      min-height: 80px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand img {
+      width: 88px;
+      height: 54px;
+      object-fit: cover;
+      object-position: center;
+      border-radius: 8px;
+      border: 1px solid rgba(72, 153, 255, 0.4);
+      box-shadow: 0 0 24px rgba(20, 124, 255, 0.25);
+    }
+
+    .brand-copy {
+      display: grid;
+      line-height: 1.05;
+    }
+
+    .brand-copy strong {
+      letter-spacing: 1px;
+    }
+
+    .brand-copy small {
+      color: var(--blue-bright);
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      margin-top: 5px;
+      font-size: 0.66rem;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      font-weight: 800;
+      font-size: 0.92rem;
+    }
+
+    .nav-links a {
+      color: var(--silver);
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      touch-action: manipulation;
+    }
+
+    .nav-links a:hover,
+    .nav-links a[aria-current="page"] {
+      color: var(--blue-bright);
+    }
+
+    .menu-button {
+      display: none;
+      border: 0;
+      background: transparent;
+      color: white;
+      font-size: 1.6rem;
+      min-height: 44px;
+      touch-action: manipulation;
+    }
+
+    .hero {
+      padding: 54px 0 36px;
+      overflow: hidden;
+    }
+
+    .hero-mark {
+      width: min(100%, 280px);
+      height: auto;
+      margin: 0 auto 22px;
+      border-radius: 14px;
+      border: 1px solid rgba(70, 145, 255, 0.35);
+      box-shadow:
+        0 0 0 1px rgba(255, 255, 255, 0.04),
+        0 24px 60px rgba(0, 89, 255, 0.28);
+    }
+
+    .hero-content {
+      max-width: 860px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    .eyebrow {
+      color: var(--blue-bright);
+      font-size: 0.78rem;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 2.4px;
+      margin-bottom: 16px;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.15rem, 4.6vw, 3.7rem);
+      line-height: 1.05;
+      letter-spacing: -1.1px;
+      margin-bottom: 18px;
+      text-wrap: balance;
+    }
+
+    .hero h1 span {
+      background: linear-gradient(180deg, #ffffff, #8ed1ff 52%, #1688ff);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .hero p {
+      color: var(--muted);
+      font-size: 1.13rem;
+      max-width: 740px;
+      margin: 0 auto 30px;
+    }
+
+    .hero-actions,
+    .contact-actions {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .contact-actions {
+      justify-content: flex-start;
+      margin-top: 22px;
+    }
+
+    .primary-button,
+    .secondary-button {
+      min-height: 50px;
+      padding: 0 22px;
+      border-radius: 12px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      transition: 0.2s ease;
+      touch-action: manipulation;
+    }
+
+    .primary-button {
+      color: white;
+      background: linear-gradient(135deg, var(--blue-deep), var(--blue-bright));
+      box-shadow: 0 12px 30px rgba(0, 119, 255, 0.28);
+    }
+
+    .primary-button:hover {
+      transform: translateY(-2px);
+      filter: brightness(1.08);
+    }
+
+    .secondary-button {
+      border: 1px solid rgba(133, 181, 255, 0.35);
+      color: var(--silver);
+      background: rgba(255, 255, 255, 0.03);
+    }
+
+    .secondary-button:hover {
+      border-color: var(--blue-bright);
+      color: white;
+    }
+
+    .stat-strip {
+      padding: 18px 0 10px;
+    }
+
+    .stat-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      background: linear-gradient(145deg, rgba(12, 20, 34, 0.96), rgba(4, 10, 19, 0.98));
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+    }
+
+    .stat {
+      padding: 24px;
+      text-align: center;
+      border-right: 1px solid var(--line);
+    }
+
+    .stat:last-child {
+      border-right: 0;
+    }
+
+    .stat strong {
+      display: block;
+      font-size: 1.15rem;
+      color: white;
+    }
+
+    .stat span {
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+
+    section {
+      padding: 72px 0;
+    }
+
+    .section-heading {
+      display: flex;
+      justify-content: space-between;
+      align-items: end;
+      gap: 24px;
+      margin-bottom: 34px;
+    }
+
+    .section-heading h2 {
+      font-size: clamp(2rem, 4vw, 3.15rem);
+      letter-spacing: -1.5px;
+      line-height: 1.05;
+    }
+
+    .section-heading p,
+    .panel p,
+    .faq-item p {
+      color: var(--muted);
+    }
+
+    .section-heading p {
+      max-width: 520px;
+    }
+
+    .split {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+    }
+
+    .panel {
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: linear-gradient(145deg, rgba(15, 26, 45, 0.95), rgba(5, 10, 18, 0.98));
+      box-shadow: var(--shadow);
+      padding: 28px;
+    }
+
+    .panel h3,
+    .faq-item h3 {
+      font-size: 1.45rem;
+      line-height: 1.2;
+      margin-bottom: 10px;
+    }
+
+    .panel .eyebrow {
+      margin-bottom: 10px;
+    }
+
+    .chip-row {
+      list-style: none;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 18px;
+    }
+
+    .chip-row li {
+      border: 1px solid var(--line);
+      background: rgba(8, 124, 255, 0.08);
+      color: var(--silver);
+      border-radius: 999px;
+      padding: 8px 14px;
+      font-weight: 800;
+      font-size: 0.92rem;
+    }
+
+    .route-note {
+      margin-top: 22px;
+      color: var(--muted);
+    }
+
+    .address-panel {
+      margin-top: 24px;
+    }
+
+    .address-panel h3 {
+      font-size: clamp(1.25rem, 2.4vw, 1.75rem);
+      letter-spacing: -0.4px;
+      line-height: 1.3;
+      margin-bottom: 14px;
+    }
+
+    .text-link {
+      color: var(--blue-bright);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .text-link:hover {
+      color: white;
+    }
+
+    .event-section {
+      background:
+        linear-gradient(rgba(2, 4, 9, 0.88), rgba(2, 4, 9, 0.94)),
+        radial-gradient(circle at 20% 40%, rgba(0, 123, 255, 0.18), transparent 30%);
+    }
+
+    .split > .panel {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .panel .contact-actions {
+      margin-top: auto;
+    }
+
+    .hours-list {
+      display: grid;
+      gap: 8px;
+      margin: 0;
+    }
+
+    .hours-list div {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      column-gap: 16px;
+      align-items: baseline;
+      padding: 10px 14px;
+      border-radius: 12px;
+      background: rgba(8, 124, 255, 0.08);
+      border: 1px solid var(--line);
+    }
+
+    .hours-list dt {
+      min-width: 0;
+      color: var(--silver);
+      font-weight: 800;
+    }
+
+    .hours-list dd {
+      margin: 0;
+      color: var(--blue-bright);
+      font-weight: 800;
+      text-align: right;
+      white-space: nowrap;
+    }
+
+    .hours-list dd.hours-closed {
+      color: var(--muted);
+    }
+
+    .faq-item {
+      padding: 22px 0;
+      border-top: 1px solid var(--line);
+    }
+
+    .faq-item:first-child {
+      border-top: 0;
+      padding-top: 0;
+    }
+
+    .faq-item:last-child {
+      padding-bottom: 0;
+    }
+
+    .visit-lines {
+      display: grid;
+      gap: 10px;
+      color: var(--silver);
+      font-weight: 700;
+    }
+
+    .shop-map-wrap {
+      margin-top: 28px;
+      border-radius: var(--radius);
+      overflow: hidden;
+      border: 1px solid rgba(72, 153, 255, 0.45);
+      box-shadow:
+        0 0 28px rgba(20, 124, 255, 0.35),
+        0 18px 50px rgba(0, 80, 255, 0.22);
+    }
+
+    .shop-map {
+      display: block;
+      width: 100%;
+      height: 320px;
+      border: 0;
+    }
+
+    footer {
+      border-top: 1px solid var(--line);
+      background: #010307;
+      padding: 54px 0 24px;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.4fr repeat(3, 1fr);
+      gap: 35px;
+      margin-bottom: 42px;
+    }
+
+    .footer-logo {
+      width: 230px;
+      border-radius: 12px;
+      margin-bottom: 16px;
+    }
+
+    .footer-grid p,
+    .footer-grid a {
+      color: var(--muted);
+      display: block;
+      margin: 8px 0;
+      font-size: 0.92rem;
+    }
+
+    .footer-grid a:hover {
+      color: var(--blue-bright);
+    }
+
+    .footer-grid p a {
+      display: inline;
+      margin: 0;
+    }
+
+    .footer-grid h4 {
+      color: white;
+      margin-bottom: 14px;
+    }
+
+    .copyright {
+      padding-top: 20px;
+      border-top: 1px solid var(--line);
+      color: #738198;
+      font-size: 0.86rem;
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    @media (max-width: 950px) {
+      .stat-grid,
+      .footer-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .stat:nth-child(odd) {
+        border-right: 1px solid var(--line);
+      }
+
+      .stat:nth-child(even) {
+        border-right: 0;
+      }
+
+      .stat:nth-child(-n + 2) {
+        border-bottom: 1px solid var(--line);
+      }
+    }
+
+    @media (max-width: 800px) {
+      .split,
+      .section-heading {
+        grid-template-columns: 1fr;
+      }
+
+      .section-heading {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+
+    @media (max-width: 1120px) {
+      .nav-links {
+        position: absolute;
+        top: 80px;
+        left: 0;
+        right: 0;
+        padding: 20px;
+        display: none;
+        flex-direction: column;
+        align-items: stretch;
+        background: var(--black-soft);
+        border-bottom: 1px solid var(--line);
+        max-height: calc(100dvh - 80px);
+        overflow-y: auto;
+      }
+
+      .nav-links.open {
+        display: flex;
+      }
+
+      .nav-links a {
+        width: 100%;
+        padding: 12px 4px;
+        border-bottom: 1px solid var(--line);
+      }
+
+      .menu-button {
+        display: block;
+      }
+
+      .brand-copy {
+        display: none;
+      }
+    }
+
+    @media (max-width: 760px) {
+      .announcement {
+        font-size: 0.78rem;
+        line-height: 1.35;
+        padding: 9px max(14px, env(safe-area-inset-right))
+                 9px max(14px, env(safe-area-inset-left));
+      }
+
+      .nav {
+        min-height: 70px;
+      }
+
+      .brand img {
+        width: 72px;
+        height: 46px;
+      }
+
+      .menu-button {
+        width: 48px;
+        height: 48px;
+        display: grid;
+        place-items: center;
+        border-radius: 12px;
+      }
+
+      .nav-links {
+        top: calc(70px + env(safe-area-inset-top));
+        max-height: calc(100dvh - 70px - env(safe-area-inset-top));
+        padding: 18px max(18px, env(safe-area-inset-right))
+                 calc(22px + env(safe-area-inset-bottom))
+                 max(18px, env(safe-area-inset-left));
+      }
+
+      .hero {
+        padding: 26px 0 20px;
+      }
+
+      .hero-mark {
+        width: min(72%, 220px);
+        margin-bottom: 18px;
+        border-radius: 12px;
+      }
+
+      .hero h1 {
+        font-size: clamp(1.9rem, 8.2vw, 2.55rem);
+        letter-spacing: -0.6px;
+      }
+
+      .hero p {
+        font-size: 1rem;
+      }
+
+      .hero-actions,
+      .contact-actions {
+        display: grid;
+        grid-template-columns: 1fr;
+      }
+
+      .primary-button,
+      .secondary-button {
+        width: 100%;
+        min-height: 52px;
+      }
+
+      section {
+        padding: 56px 0;
+      }
+
+      .section-heading h2 {
+        font-size: clamp(1.85rem, 8vw, 2.6rem);
+      }
+
+      .panel {
+        padding: 22px;
+      }
+
+      .shop-map {
+        height: 260px;
+      }
+
+      footer {
+        padding-bottom: calc(24px + env(safe-area-inset-bottom));
+      }
+
+      .footer-logo {
+        width: min(100%, 280px);
+      }
+    }
+
+    @media (max-width: 560px) {
+      .container {
+        width: min(100% - 22px, 1180px);
+      }
+
+      .stat-grid,
+      .footer-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .stat,
+      .stat:nth-child(odd),
+      .stat:nth-child(even),
+      .stat:nth-child(-n + 2) {
+        border-right: 0;
+        border-bottom: 1px solid var(--line);
+      }
+
+      .stat:last-child {
+        border-bottom: 0;
+      }
+
+      .copyright {
+        flex-direction: column;
+      }
+    }
+
+    @media (max-width: 390px) {
+      .hero h1 {
+        font-size: 1.8rem;
+      }
+
+      .hours-list div {
+        padding: 9px 10px;
+        column-gap: 10px;
+      }
+
+      .hours-list dt,
+      .hours-list dd {
+        font-size: 0.92rem;
+      }
+    }
+
+    @media (hover: none) and (pointer: coarse) {
+      .primary-button:hover,
+      .secondary-button:hover {
+        transform: none;
+        filter: none;
+      }
+
+      .primary-button:active,
+      .secondary-button:active {
+        transform: scale(0.98);
+      }
+    }
+
+    .footer-signup {
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: linear-gradient(145deg, rgba(15, 26, 45, 0.95), rgba(5, 10, 18, 0.98));
+      box-shadow: var(--shadow);
+      padding: 22px 24px 24px;
+      margin-bottom: 36px;
+    }
+
+    .footer-signup h2,
+    .sell-callout h2 {
+      font-size: clamp(1.6rem, 3vw, 2.15rem);
+      letter-spacing: -0.6px;
+      line-height: 1.15;
+      margin-bottom: 8px;
+    }
+
+    .footer-signup > p,
+    .sell-callout .sell-copy,
+    .signup-note {
+      color: var(--muted);
+      max-width: 680px;
+    }
+
+    .signup-note {
+      margin-top: 12px;
+      font-size: 0.92rem;
+    }
+
+    .signup-form {
+      display: grid;
+      grid-template-columns: minmax(0, 200px) minmax(180px, 1fr) auto;
+      gap: 12px;
+      align-items: end;
+    }
+
+    .footer-signup .signup-form {
+      margin-top: 18px;
+    }
+
+    .signup-panel {
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: linear-gradient(145deg, rgba(15, 26, 45, 0.95), rgba(5, 10, 18, 0.98));
+      box-shadow: var(--shadow);
+      padding: 28px;
+    }
+
+    .signup-field {
+      display: grid;
+      gap: 6px;
+      min-width: 0;
+    }
+
+    .signup-field span {
+      color: var(--silver);
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.3px;
+    }
+
+    .signup-field em {
+      color: var(--muted);
+      font-style: normal;
+      font-weight: 700;
+    }
+
+    .signup-form input[type="email"],
+    .signup-form input[type="text"] {
+      width: 100%;
+      min-height: 50px;
+      border-radius: 12px;
+      border: 1px solid var(--line);
+      background: rgba(2, 4, 9, 0.72);
+      color: white;
+      padding: 0 14px;
+      font-size: 16px;
+    }
+
+    .signup-form input::placeholder {
+      color: #738198;
+    }
+
+    .signup-form input:focus-visible,
+    .primary-button:focus-visible,
+    .secondary-button:focus-visible,
+    .menu-button:focus-visible {
+      outline: 2px solid var(--blue-bright);
+      outline-offset: 2px;
+    }
+
+    .signup-form input:-webkit-autofill {
+      -webkit-text-fill-color: #ffffff;
+      caret-color: #ffffff;
+      box-shadow: 0 0 0 1000px #0b1220 inset;
+    }
+
+    .signup-form .primary-button {
+      min-width: 128px;
+    }
+
+    .sell-callout {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 28px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: linear-gradient(145deg, rgba(15, 26, 45, 0.95), rgba(5, 10, 18, 0.98));
+      box-shadow: var(--shadow);
+      padding: 32px;
+    }
+
+    .sell-callout .primary-button {
+      flex: 0 0 auto;
+    }
+
+    .text-link {
+      color: var(--blue-bright);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .text-link:hover {
+      color: white;
+    }
+
+    .footer-grid a[aria-current="page"] {
+      color: var(--blue-bright);
+    }
+
+    .step-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .step-num {
+      color: var(--blue-bright);
+      font-weight: 900;
+      letter-spacing: 1.2px;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+
+    .bring-list {
+      display: grid;
+      gap: 10px;
+      margin-top: 14px;
+      padding: 0;
+      list-style: none;
+      color: var(--silver);
+      font-weight: 700;
+    }
+
+    @media (max-width: 900px) {
+      .signup-form {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .signup-form .primary-button {
+        grid-column: 1 / -1;
+      }
+    }
+
+    @media (max-width: 800px) {
+      .step-grid,
+      .sell-callout,
+      .signup-form {
+        grid-template-columns: 1fr;
+      }
+
+      .sell-callout {
+        display: grid;
+      }
+
+      .sell-callout .primary-button,
+      .signup-form .primary-button {
+        width: 100%;
+      }
+    }
+
+    .trade-flyer {
+      display: block;
+      width: min(100%, 360px);
+      height: auto;
+      margin: 0 auto;
+      border-radius: 16px;
+      border: 1px solid rgba(72, 153, 255, 0.45);
+      box-shadow: 0 0 28px rgba(20, 124, 255, 0.32);
+    }
+
+
+    [hidden] {
+      display: none !important;
+    }
+
+    .skip-link {
+      position: absolute;
+      left: 16px;
+      top: 0;
+      transform: translateY(-140%);
+      z-index: 2000;
+      background: var(--blue-deep);
+      color: white;
+      font-weight: 900;
+      padding: 10px 14px;
+      border-radius: 0 0 12px 12px;
+    }
+
+    .skip-link:focus {
+      transform: none;
+    }
+
+    a:focus-visible {
+      outline: 2px solid var(--blue-bright);
+      outline-offset: 3px;
+      border-radius: 4px;
+    }
+
+    .category-grid {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 24px;
+    }
+
+    .category-card:nth-child(-n + 2) {
+      grid-column: span 3;
+    }
+
+    .category-card:nth-child(n + 3) {
+      grid-column: span 2;
+    }
+
+    .coming-soon-flag {
+      display: inline-flex;
+      align-items: center;
+      width: fit-content;
+      margin-bottom: 12px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: rgba(8, 124, 255, 0.12);
+      color: var(--blue-bright);
+      font-size: 0.75rem;
+      font-weight: 900;
+      letter-spacing: 1.4px;
+      text-transform: uppercase;
+    }
+
+    .category-note {
+      margin-top: 18px;
+      color: var(--muted);
+    }
+
+    .catalog-toolbar {
+      display: flex;
+      justify-content: flex-end;
+      margin-bottom: 22px;
+    }
+
+    .catalog-block + .catalog-block {
+      margin-top: 36px;
+    }
+
+    .catalog-block h2 {
+      font-size: clamp(1.6rem, 3vw, 2.15rem);
+      letter-spacing: -0.6px;
+      line-height: 1.15;
+      margin-bottom: 18px;
+    }
+
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+      gap: 24px;
+    }
+
+    .product-card .primary-button {
+      width: 100%;
+      margin-top: 14px;
+    }
+
+    .product-price {
+      color: var(--silver);
+      font-weight: 800;
+      margin-top: 8px;
+    }
+
+    .product-card shopify-media {
+      display: block;
+      margin-bottom: 14px;
+      border-radius: 12px;
+      overflow: hidden;
+      background: rgba(8, 124, 255, 0.08);
+      aspect-ratio: 1;
+    }
+
+    .product-card shopify-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    .product-card shopify-variant-selector {
+      display: block;
+      margin-top: 12px;
+    }
+
+    shopify-cart::part(dialog) {
+      background: #0c1422;
+      color: #ffffff;
+      border: 1px solid rgba(133, 181, 255, 0.35);
+      border-radius: 20px;
+    }
+
+    shopify-cart::part(primary-button) {
+      background: linear-gradient(135deg, #0047b8, #28a8ff);
+      color: #ffffff;
+      border: 0;
+      border-radius: 12px;
+      font-weight: 900;
+    }
+
+    shopify-cart::part(secondary-button),
+    shopify-cart::part(tertiary-button) {
+      background: transparent;
+      color: #d8e2ee;
+      border: 1px solid rgba(133, 181, 255, 0.35);
+      border-radius: 12px;
+    }
+
+    @media (max-width: 800px) {
+      .category-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .category-card:nth-child(-n + 2),
+      .category-card:nth-child(n + 3) {
+        grid-column: auto;
+      }
+
+      .catalog-toolbar {
+        justify-content: stretch;
+      }
+
+      .catalog-toolbar .secondary-button {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <a class="skip-link" href="#top">Skip to content</a>
+  <div class="announcement">
+    Trade Nights • Card Shows • Sports • TCG • Collectibles
+  </div>
+
+  <header>
+    <div class="container nav">
+      <a class="brand" href="/">
+        <img src="common-wealth-logo.jpg" alt="Commonwealth Cards logo" />
+        <span class="brand-copy">
+          <strong>COMMONWEALTH CARDS</strong>
+          <small>Sports • TCG • Collectibles</small>
+        </span>
+      </a>
+
+      <nav class="nav-links" id="navLinks" aria-label="Primary">
+        <a href="/#collections">Collections</a>
+        <a href="/#grading">Grading</a>
+        <a href="/trade-night.html">Trade Night</a>
+        <a href="/#shows">Upcoming Shows</a>
+        <a href="/sell-your-cards.html">Sell</a>
+        <a href="/#bio">Bio</a>
+        <a href="/#contact">Contact</a>
+      </nav>
+
+      <button
+        class="menu-button"
+        id="menuButton"
+        type="button"
+        aria-label="Open navigation menu"
+        aria-expanded="false"
+      >
+        ☰
+      </button>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container">
+        <img
+          class="hero-mark"
+          src="common-wealth-logo.jpg"
+          alt="Commonwealth Cards — Sports, TCG, Collectibles"
+        />
+
+        <div class="hero-content" id="shop-hero-soon">
+          <p class="eyebrow">Online shop</p>
+          <h1>Online shop <span>coming soon</span></h1>
+          <p>
+            Sealed wax, graded slabs, and raw singles will be listed here.
+            Nothing on this page is for sale yet. Visit the shop in person, or come to Trade Night, meanwhile.
+          </p>
+          <div class="hero-actions">
+            <a
+              class="primary-button"
+              href="https://www.google.com/maps/dir/?api=1&amp;destination=Commonwealth+Cards%2C+3619+Richmond+Hwy+Ste+125%2C+Stafford%2C+VA+22554"
+              target="_blank"
+              rel="noopener noreferrer"
+            >Get Directions</a>
+            <a class="secondary-button" href="/trade-night.html">Trade Night</a>
+          </div>
+        </div>
+
+        <div class="hero-content" id="shop-hero-live" hidden>
+          <p class="eyebrow">Stafford inventory</p>
+          <h1>Shop <span>Commonwealth Cards</span></h1>
+          <p>
+            Sealed wax, graded slabs, and raw singles from the Stafford shop.
+          </p>
+          <div class="hero-actions">
+            <a
+              class="primary-button"
+              href="https://www.google.com/maps/dir/?api=1&amp;destination=Commonwealth+Cards%2C+3619+Richmond+Hwy+Ste+125%2C+Stafford%2C+VA+22554"
+              target="_blank"
+              rel="noopener noreferrer"
+            >Get Directions</a>
+            <a class="secondary-button" href="/trade-night.html">Trade Night</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="stat-strip">
+      <div class="container stat-grid">
+        <div class="stat">
+          <strong>Not for sale yet</strong>
+          <span>Online shop coming soon</span>
+        </div>
+        <div class="stat">
+          <strong>In the shop</strong>
+          <span>Sealed wax, slabs, singles</span>
+        </div>
+        <div class="stat">
+          <strong>Trade Night</strong>
+          <span>Dec 18, 6 to 10 PM</span>
+        </div>
+        <div class="stat">
+          <strong>Stafford, VA</strong>
+          <span>3619 Richmond Hwy</span>
+        </div>
+      </div>
+    </div>
+
+    <section id="categories" aria-labelledby="categories-heading">
+      <div class="container">
+        <div id="shop-coming-soon">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">Planned sections</p>
+              <h2 id="categories-heading">What the online shop will carry.</h2>
+            </div>
+            <p>
+              These are placeholders, not products. For cards today, visit the shop or come to
+              <a class="text-link" href="/trade-night.html">Trade Night</a>.
+            </p>
+          </div>
+
+          <div class="category-grid">
+            <article class="panel category-card">
+              <p class="coming-soon-flag">Coming soon</p>
+              <h3>Sealed Wax: Pokémon &amp; TCG</h3>
+              <p>Booster boxes and other sealed Pokémon and trading-card-game wax will be listed in this section.</p>
+            </article>
+
+            <article class="panel category-card">
+              <p class="coming-soon-flag">Coming soon</p>
+              <h3>Sealed Wax: Sports</h3>
+              <p>Sealed sports wax, including hobby boxes and blasters, will be listed in this section.</p>
+            </article>
+
+            <article class="panel category-card">
+              <p class="coming-soon-flag">Coming soon</p>
+              <h3>Graded Cards</h3>
+              <p>Graded slabs from the shop case will be listed in this section.</p>
+            </article>
+
+            <article class="panel category-card">
+              <p class="coming-soon-flag">Coming soon</p>
+              <h3>Singles</h3>
+              <p>Raw singles from the binders and the display will be listed in this section.</p>
+            </article>
+
+            <article class="panel category-card">
+              <p class="coming-soon-flag">Coming soon</p>
+              <h3>Misc</h3>
+              <p>Other collectibles from the shop that do not fit the sections above will be listed here.</p>
+            </article>
+          </div>
+
+          <p class="category-note">
+            In the shop now. Not listed online yet.
+            <a class="text-link" href="#visit">Visit the store</a>
+            or come to Trade Night meanwhile.
+          </p>
+        </div>
+
+        <div id="shop-catalog" hidden></div>
+      </div>
+    </section>
+
+    <section class="event-section" id="visit">
+      <div class="container">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Meanwhile</p>
+            <h2>Visit the shop, or come to Trade Night.</h2>
+          </div>
+          <p>The online shop is not open yet. The counter in Stafford is.</p>
+        </div>
+
+        <div class="split">
+          <article class="panel">
+            <p class="eyebrow">Shop</p>
+            <h3>Commonwealth Cards</h3>
+            <div class="visit-lines">
+              <span>📍 <a class="text-link" href="https://www.google.com/maps/dir/?api=1&amp;destination=Commonwealth+Cards%2C+3619+Richmond+Hwy+Ste+125%2C+Stafford%2C+VA+22554" target="_blank" rel="noopener noreferrer">3619 Richmond Hwy, Ste 125, Stafford, VA 22554</a></span>
+              <span>📞 <a class="text-link" href="tel:+15409409107">(540) 940-9107</a></span>
+              <span>📱 Instagram: <a class="text-link" href="https://www.instagram.com/common_wealth_cards/" target="_blank" rel="noopener noreferrer">@Common_Wealth_Cards</a></span>
+            </div>
+            <div class="contact-actions">
+              <a class="primary-button" href="https://www.google.com/maps/dir/?api=1&amp;destination=Commonwealth+Cards%2C+3619+Richmond+Hwy+Ste+125%2C+Stafford%2C+VA+22554" target="_blank" rel="noopener noreferrer">Get Directions</a>
+              <a class="secondary-button" href="tel:+15409409107">Call Us</a>
+              <a class="secondary-button" href="/#contact">Contact</a>
+            </div>
+          </article>
+
+          <article class="panel">
+            <p class="eyebrow">Store hours</p>
+            <h3>Hours in Stafford</h3>
+            <dl class="hours-list">
+              <div>
+                <dt>Monday</dt>
+                <dd class="hours-closed">Closed</dd>
+              </div>
+              <div>
+                <dt>Tuesday</dt>
+                <dd>11 AM–4 PM</dd>
+              </div>
+              <div>
+                <dt>Wednesday–Friday</dt>
+                <dd>11 AM–8 PM</dd>
+              </div>
+              <div>
+                <dt>Saturday–Sunday</dt>
+                <dd>8 AM–5 PM</dd>
+              </div>
+            </dl>
+          </article>
+        </div>
+
+        <div class="panel address-panel">
+          <p class="eyebrow">Trade Night</p>
+          <h3>Friday, December 18, 2026, 6 to 10 PM</h3>
+          <p>The next Trade Night is Friday, December 18, 2026, 6 to 10 PM. Bring binders, slabs, singles, and sealed products. Free to attend.</p>
+          <div class="contact-actions">
+            <a class="primary-button" href="/trade-night.html">Trade Night details</a>
+          </div>
+        </div>
+
+        <div class="shop-map-wrap">
+          <iframe
+            class="shop-map"
+            src="https://www.google.com/maps/embed?pb=!1m2!2m1!1sCommonwealth+Cards,+3619+Richmond+Hwy+Ste+125,+Stafford,+VA+22554"
+            width="100%"
+            height="320"
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+            title="Map to Commonwealth Cards, 3619 Richmond Hwy Ste 125, Stafford, VA"
+          ></iframe>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="footer-signup" id="email-signup">
+        <h2>New releases and Trade Nights</h2>
+        <p>Shop news by email. New product, and the next Trade Night.</p>
+        <form class="signup-form" method="POST" action="" aria-label="Footer email signup">
+            <!-- Recipient address is set in signup.js. Change it there only. -->
+            <input type="hidden" name="_subject" value="New Commonwealth Cards email signup">
+            <input type="hidden" name="_next" value="https://commonwealthcards.com/thanks.html">
+            <input type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" style="display:none">
+            <label class="signup-field">
+              <span>First name <em>(optional)</em></span>
+              <input type="text" name="first_name" autocomplete="given-name" maxlength="80">
+            </label>
+            <label class="signup-field">
+              <span>Email</span>
+              <input type="email" name="email" required autocomplete="email" inputmode="email" autocapitalize="none" spellcheck="false" maxlength="200" placeholder="you@email.com">
+            </label>
+            <button class="primary-button" type="submit">Sign up</button>
+          </form>
+        <noscript>
+            <p class="signup-note">The email form on this page needs JavaScript. You can still reach the shop at <a class="text-link" href="tel:+15409409107">(540) 940-9107</a>.</p>
+          </noscript>
+      </div>
+    </div>
+
+    <div class="container footer-grid">
+      <div>
+        <img
+          class="footer-logo"
+          src="common-wealth-logo.jpg"
+          alt="Commonwealth Cards"
+        />
+        <p>
+          Sports cards, Pokémon, TCG, graded slabs, trade nights,
+          card shows, and collectibles.
+        </p>
+      </div>
+
+      <div>
+        <h4>Explore</h4>
+        <a href="/#collections">Collections</a>
+        <a href="/#grading">Grading</a>
+        <a href="/trade-night.html">Trade Night</a>
+        <a href="/#shows">Upcoming Shows</a>
+        <a href="/sell-your-cards.html">Sell Your Cards</a>
+        <a href="/#bio">Bio</a>
+      </div>
+
+      <div>
+        <h4>Areas we serve</h4>
+        <a href="/quantico.html">Card Shop near Quantico</a>
+        <a href="/fredericksburg.html">Card Shop near Fredericksburg</a>
+        <a href="/woodbridge.html">Card Shop near Woodbridge</a>
+        <a href="/dumfries.html">Card Shop near Dumfries</a>
+        <a href="/aquia-harbour.html">Card Shop near Aquia Harbour</a>
+      </div>
+
+      <div>
+        <h4>Contact</h4>
+        <p>Instagram: <a href="https://www.instagram.com/common_wealth_cards/" target="_blank" rel="noopener noreferrer">@Common_Wealth_Cards</a></p>
+        <p>Phone: <a href="tel:+15409409107">(540) 940-9107</a></p>
+        <p><a href="https://www.google.com/maps/dir/?api=1&amp;destination=Commonwealth+Cards%2C+3619+Richmond+Hwy+Ste+125%2C+Stafford%2C+VA+22554" target="_blank" rel="noopener noreferrer">3619 Richmond Hwy, Ste 125, Stafford, VA 22554</a></p>
+        <p>Tue 11–4 • Wed–Fri 11–8 • Sat–Sun 8–5 • Mon Closed</p>
+        <p>Sports • TCG • Collectibles</p>
+      </div>
+    </div>
+
+    <div class="container copyright">
+      <span>© <span id="currentYear"></span> Commonwealth Cards.</span>
+      <span>Trade. Collect. Connect.</span>
+    </div>
+  </footer>
+
+  <template id="shopify-catalog">
+    <shopify-store
+      id="store"
+      store-domain="https://dqi02z-jz.myshopify.com"
+      country="US"
+      language="en"
+    ></shopify-store>
+
+    <shopify-cart id="cart">
+      <div slot="empty">Your cart is empty.</div>
+      <div slot="checkout-button">Checkout</div>
+    </shopify-cart>
+
+    <div class="catalog-toolbar">
+      <button type="button" class="secondary-button" onclick="getElementById('cart').showModal()">View cart</button>
+    </div>
+
+        <div class="catalog-block">
+          <h2>Sealed Wax: Pokémon &amp; TCG</h2>
+          <!-- Placeholder collection handle: placeholder-sealed-wax-pokemon-tcg. Replace it before setting SHOP_ENABLED to true. -->
+          <shopify-context type="collection" handle="placeholder-sealed-wax-pokemon-tcg">
+            <template>
+              <div class="product-grid">
+                <shopify-list-context type="product" query="collection.products" first="12">
+                  <template>
+                    <article class="panel product-card">
+                      <shopify-media
+                        query="product.selectedOrFirstAvailableVariant.image"
+                        width="400"
+                        height="400"
+                      ></shopify-media>
+                      <h3><shopify-data query="product.title"></shopify-data></h3>
+                      <p class="product-price">
+                        <shopify-money
+                          query="product.selectedOrFirstAvailableVariant.price"
+                          format="money_with_currency"
+                        ></shopify-money>
+                      </p>
+                      <shopify-variant-selector></shopify-variant-selector>
+                      <button
+                        type="button"
+                        class="primary-button"
+                        onclick="getElementById('cart').addLine(event).showModal();"
+                        shopify-attr--disabled="!product.selectedOrFirstAvailableVariant.availableForSale"
+                      >Add to cart</button>
+                    </article>
+                  </template>
+                </shopify-list-context>
+              </div>
+            </template>
+            <div shopify-loading-placeholder>Loading this section.</div>
+          </shopify-context>
+        </div>
+
+        <div class="catalog-block">
+          <h2>Sealed Wax: Sports</h2>
+          <!-- Placeholder collection handle: placeholder-sealed-wax-sports. Replace it before setting SHOP_ENABLED to true. -->
+          <shopify-context type="collection" handle="placeholder-sealed-wax-sports">
+            <template>
+              <div class="product-grid">
+                <shopify-list-context type="product" query="collection.products" first="12">
+                  <template>
+                    <article class="panel product-card">
+                      <shopify-media
+                        query="product.selectedOrFirstAvailableVariant.image"
+                        width="400"
+                        height="400"
+                      ></shopify-media>
+                      <h3><shopify-data query="product.title"></shopify-data></h3>
+                      <p class="product-price">
+                        <shopify-money
+                          query="product.selectedOrFirstAvailableVariant.price"
+                          format="money_with_currency"
+                        ></shopify-money>
+                      </p>
+                      <shopify-variant-selector></shopify-variant-selector>
+                      <button
+                        type="button"
+                        class="primary-button"
+                        onclick="getElementById('cart').addLine(event).showModal();"
+                        shopify-attr--disabled="!product.selectedOrFirstAvailableVariant.availableForSale"
+                      >Add to cart</button>
+                    </article>
+                  </template>
+                </shopify-list-context>
+              </div>
+            </template>
+            <div shopify-loading-placeholder>Loading this section.</div>
+          </shopify-context>
+        </div>
+
+        <div class="catalog-block">
+          <h2>Graded Cards</h2>
+          <!-- Placeholder collection handle: placeholder-graded-cards. Replace it before setting SHOP_ENABLED to true. -->
+          <shopify-context type="collection" handle="placeholder-graded-cards">
+            <template>
+              <div class="product-grid">
+                <shopify-list-context type="product" query="collection.products" first="12">
+                  <template>
+                    <article class="panel product-card">
+                      <shopify-media
+                        query="product.selectedOrFirstAvailableVariant.image"
+                        width="400"
+                        height="400"
+                      ></shopify-media>
+                      <h3><shopify-data query="product.title"></shopify-data></h3>
+                      <p class="product-price">
+                        <shopify-money
+                          query="product.selectedOrFirstAvailableVariant.price"
+                          format="money_with_currency"
+                        ></shopify-money>
+                      </p>
+                      <shopify-variant-selector></shopify-variant-selector>
+                      <button
+                        type="button"
+                        class="primary-button"
+                        onclick="getElementById('cart').addLine(event).showModal();"
+                        shopify-attr--disabled="!product.selectedOrFirstAvailableVariant.availableForSale"
+                      >Add to cart</button>
+                    </article>
+                  </template>
+                </shopify-list-context>
+              </div>
+            </template>
+            <div shopify-loading-placeholder>Loading this section.</div>
+          </shopify-context>
+        </div>
+
+        <div class="catalog-block">
+          <h2>Singles</h2>
+          <!-- Placeholder collection handle: placeholder-singles. Replace it before setting SHOP_ENABLED to true. -->
+          <shopify-context type="collection" handle="placeholder-singles">
+            <template>
+              <div class="product-grid">
+                <shopify-list-context type="product" query="collection.products" first="12">
+                  <template>
+                    <article class="panel product-card">
+                      <shopify-media
+                        query="product.selectedOrFirstAvailableVariant.image"
+                        width="400"
+                        height="400"
+                      ></shopify-media>
+                      <h3><shopify-data query="product.title"></shopify-data></h3>
+                      <p class="product-price">
+                        <shopify-money
+                          query="product.selectedOrFirstAvailableVariant.price"
+                          format="money_with_currency"
+                        ></shopify-money>
+                      </p>
+                      <shopify-variant-selector></shopify-variant-selector>
+                      <button
+                        type="button"
+                        class="primary-button"
+                        onclick="getElementById('cart').addLine(event).showModal();"
+                        shopify-attr--disabled="!product.selectedOrFirstAvailableVariant.availableForSale"
+                      >Add to cart</button>
+                    </article>
+                  </template>
+                </shopify-list-context>
+              </div>
+            </template>
+            <div shopify-loading-placeholder>Loading this section.</div>
+          </shopify-context>
+        </div>
+
+        <div class="catalog-block">
+          <h2>Misc</h2>
+          <!-- Placeholder collection handle: placeholder-misc. Replace it before setting SHOP_ENABLED to true. -->
+          <shopify-context type="collection" handle="placeholder-misc">
+            <template>
+              <div class="product-grid">
+                <shopify-list-context type="product" query="collection.products" first="12">
+                  <template>
+                    <article class="panel product-card">
+                      <shopify-media
+                        query="product.selectedOrFirstAvailableVariant.image"
+                        width="400"
+                        height="400"
+                      ></shopify-media>
+                      <h3><shopify-data query="product.title"></shopify-data></h3>
+                      <p class="product-price">
+                        <shopify-money
+                          query="product.selectedOrFirstAvailableVariant.price"
+                          format="money_with_currency"
+                        ></shopify-money>
+                      </p>
+                      <shopify-variant-selector></shopify-variant-selector>
+                      <button
+                        type="button"
+                        class="primary-button"
+                        onclick="getElementById('cart').addLine(event).showModal();"
+                        shopify-attr--disabled="!product.selectedOrFirstAvailableVariant.availableForSale"
+                      >Add to cart</button>
+                    </article>
+                  </template>
+                </shopify-list-context>
+              </div>
+            </template>
+            <div shopify-loading-placeholder>Loading this section.</div>
+          </shopify-context>
+        </div>
+  </template>
+
+  <script>
+    // Single switch. false = coming soon, no Shopify script, no Shopify requests.
+    const SHOP_ENABLED = false;
+
+    if (SHOP_ENABLED) {
+      document.getElementById("shop-hero-soon").hidden = true;
+      document.getElementById("shop-hero-live").hidden = false;
+      document.getElementById("shop-coming-soon").hidden = true;
+
+      const catalog = document.getElementById("shop-catalog");
+      catalog.appendChild(document.getElementById("shopify-catalog").content.cloneNode(true));
+      catalog.hidden = false;
+
+      const shopifyScript = document.createElement("script");
+      shopifyScript.src = "https://cdn.shopify.com/storefront/web-components.js";
+      shopifyScript.async = true;
+      document.body.appendChild(shopifyScript);
+    }
+  </script>
+
+  <script src="signup.js"></script>
+  <script>
+    const menuButton = document.getElementById("menuButton");
+    const navLinks = document.getElementById("navLinks");
+
+    menuButton.addEventListener("click", () => {
+      const isOpen = navLinks.classList.toggle("open");
+      menuButton.setAttribute("aria-expanded", String(isOpen));
+    });
+
+    navLinks.querySelectorAll("a").forEach((link) => {
+      link.addEventListener("click", () => {
+        navLinks.classList.remove("open");
+        menuButton.setAttribute("aria-expanded", "false");
+      });
+    });
+
+    document.getElementById("currentYear").textContent =
+      new Date().getFullYear();
+  </script>
+</body>
+</html>
