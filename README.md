@@ -4,7 +4,7 @@ Static site for [commonwealthcards.com](https://commonwealthcards.com), publishe
 
 ## Online shop (`shop.html`)
 
-The shop page is built and not for sale yet. It is unlisted: it is not in the header, footer, or `sitemap.xml`, and it sends `noindex`.
+The shop page is built and not for sale yet. The online shop will carry sealed wax only. It is unlisted: it is not in the header, footer, or `sitemap.xml`, and it sends `noindex`.
 
 While `SHOP_ENABLED` is `false`, the page shows an "Online shop coming soon" state only. It does not load the Shopify script, and it does not show products, prices, add to cart, or checkout.
 
@@ -15,9 +15,6 @@ Do these steps in order. The same notes are in the comment at the top of `shop.h
 1. **Collection handles.** In `<template id="shopify-catalog">`, replace each placeholder `handle` with the real collection handle from Shopify Admin → Products → Collections. The handle is the slug in the collection URL.
    - `placeholder-sealed-wax-pokemon-tcg` — Sealed Wax: Pokémon & TCG
    - `placeholder-sealed-wax-sports` — Sealed Wax: Sports
-   - `placeholder-graded-cards` — Graded Cards
-   - `placeholder-singles` — Singles
-   - `placeholder-misc` — Misc
 
    The store domain is already set on `<shopify-store store-domain="https://dqi02z-jz.myshopify.com">`. No public access token is set. Add `public-access-token` on `<shopify-store>` only if you later need inventory counts, metafields, or customer accounts.
 

@@ -13,9 +13,7 @@
      Products, Collections. The handle is the slug in the collection URL.
        placeholder-sealed-wax-pokemon-tcg   Sealed Wax: Pokémon & TCG
        placeholder-sealed-wax-sports         Sealed Wax: Sports
-       placeholder-graded-cards              Graded Cards
-       placeholder-singles                   Singles
-       placeholder-misc                      Misc
+     The online shop carries sealed wax only.
      The store domain is already set on shopify-store:
      store-domain="https://dqi02z-jz.myshopify.com"
      No public access token is set. Add public-access-token on shopify-store
@@ -1214,7 +1212,7 @@
           <p class="eyebrow">Online shop</p>
           <h1>Online shop <span>coming soon</span></h1>
           <p>
-            Sealed wax, graded slabs, and raw singles will be listed here.
+            Sealed wax will be listed here.
             Nothing on this page is for sale yet. Visit the shop in person, or come to Trade Night, meanwhile.
           </p>
           <div class="hero-actions">
@@ -1232,7 +1230,7 @@
           <p class="eyebrow">Stafford inventory</p>
           <h1>Shop <span>Commonwealth Cards</span></h1>
           <p>
-            Sealed wax, graded slabs, and raw singles from the Stafford shop.
+            Sealed wax from the Stafford shop.
           </p>
           <div class="hero-actions">
             <a
@@ -1255,7 +1253,7 @@
         </div>
         <div class="stat">
           <strong>In the shop</strong>
-          <span>Sealed wax, slabs, singles</span>
+          <span>Sealed wax</span>
         </div>
         <div class="stat">
           <strong>Trade Night</strong>
@@ -1274,10 +1272,10 @@
           <div class="section-heading">
             <div>
               <p class="eyebrow">Planned sections</p>
-              <h2 id="categories-heading">What the online shop will carry.</h2>
+              <h2 id="categories-heading">Sealed wax the online shop will carry.</h2>
             </div>
             <p>
-              These are placeholders, not products. For cards today, visit the shop or come to
+              These are placeholders, not products. For sealed wax today, visit the shop or come to
               <a class="text-link" href="/trade-night.html">Trade Night</a>.
             </p>
           </div>
@@ -1293,24 +1291,6 @@
               <p class="coming-soon-flag">Coming soon</p>
               <h3>Sealed Wax: Sports</h3>
               <p>Sealed sports wax, including hobby boxes and blasters, will be listed in this section.</p>
-            </article>
-
-            <article class="panel category-card">
-              <p class="coming-soon-flag">Coming soon</p>
-              <h3>Graded Cards</h3>
-              <p>Graded slabs from the shop case will be listed in this section.</p>
-            </article>
-
-            <article class="panel category-card">
-              <p class="coming-soon-flag">Coming soon</p>
-              <h3>Singles</h3>
-              <p>Raw singles from the binders and the display will be listed in this section.</p>
-            </article>
-
-            <article class="panel category-card">
-              <p class="coming-soon-flag">Coming soon</p>
-              <h3>Misc</h3>
-              <p>Other collectibles from the shop that do not fit the sections above will be listed here.</p>
             </article>
           </div>
 
@@ -1563,121 +1543,10 @@
             <div shopify-loading-placeholder>Loading this section.</div>
           </shopify-context>
         </div>
-
-        <div class="catalog-block">
-          <h2>Graded Cards</h2>
-          <!-- Placeholder collection handle: placeholder-graded-cards. Replace it before setting SHOP_ENABLED to true. -->
-          <shopify-context type="collection" handle="placeholder-graded-cards">
-            <template>
-              <div class="product-grid">
-                <shopify-list-context type="product" query="collection.products" first="12">
-                  <template>
-                    <article class="panel product-card">
-                      <shopify-media
-                        query="product.selectedOrFirstAvailableVariant.image"
-                        width="400"
-                        height="400"
-                      ></shopify-media>
-                      <h3><shopify-data query="product.title"></shopify-data></h3>
-                      <p class="product-price">
-                        <shopify-money
-                          query="product.selectedOrFirstAvailableVariant.price"
-                          format="money_with_currency"
-                        ></shopify-money>
-                      </p>
-                      <shopify-variant-selector></shopify-variant-selector>
-                      <button
-                        type="button"
-                        class="primary-button"
-                        onclick="getElementById('cart').addLine(event).showModal();"
-                        shopify-attr--disabled="!product.selectedOrFirstAvailableVariant.availableForSale"
-                      >Add to cart</button>
-                    </article>
-                  </template>
-                </shopify-list-context>
-              </div>
-            </template>
-            <div shopify-loading-placeholder>Loading this section.</div>
-          </shopify-context>
-        </div>
-
-        <div class="catalog-block">
-          <h2>Singles</h2>
-          <!-- Placeholder collection handle: placeholder-singles. Replace it before setting SHOP_ENABLED to true. -->
-          <shopify-context type="collection" handle="placeholder-singles">
-            <template>
-              <div class="product-grid">
-                <shopify-list-context type="product" query="collection.products" first="12">
-                  <template>
-                    <article class="panel product-card">
-                      <shopify-media
-                        query="product.selectedOrFirstAvailableVariant.image"
-                        width="400"
-                        height="400"
-                      ></shopify-media>
-                      <h3><shopify-data query="product.title"></shopify-data></h3>
-                      <p class="product-price">
-                        <shopify-money
-                          query="product.selectedOrFirstAvailableVariant.price"
-                          format="money_with_currency"
-                        ></shopify-money>
-                      </p>
-                      <shopify-variant-selector></shopify-variant-selector>
-                      <button
-                        type="button"
-                        class="primary-button"
-                        onclick="getElementById('cart').addLine(event).showModal();"
-                        shopify-attr--disabled="!product.selectedOrFirstAvailableVariant.availableForSale"
-                      >Add to cart</button>
-                    </article>
-                  </template>
-                </shopify-list-context>
-              </div>
-            </template>
-            <div shopify-loading-placeholder>Loading this section.</div>
-          </shopify-context>
-        </div>
-
-        <div class="catalog-block">
-          <h2>Misc</h2>
-          <!-- Placeholder collection handle: placeholder-misc. Replace it before setting SHOP_ENABLED to true. -->
-          <shopify-context type="collection" handle="placeholder-misc">
-            <template>
-              <div class="product-grid">
-                <shopify-list-context type="product" query="collection.products" first="12">
-                  <template>
-                    <article class="panel product-card">
-                      <shopify-media
-                        query="product.selectedOrFirstAvailableVariant.image"
-                        width="400"
-                        height="400"
-                      ></shopify-media>
-                      <h3><shopify-data query="product.title"></shopify-data></h3>
-                      <p class="product-price">
-                        <shopify-money
-                          query="product.selectedOrFirstAvailableVariant.price"
-                          format="money_with_currency"
-                        ></shopify-money>
-                      </p>
-                      <shopify-variant-selector></shopify-variant-selector>
-                      <button
-                        type="button"
-                        class="primary-button"
-                        onclick="getElementById('cart').addLine(event).showModal();"
-                        shopify-attr--disabled="!product.selectedOrFirstAvailableVariant.availableForSale"
-                      >Add to cart</button>
-                    </article>
-                  </template>
-                </shopify-list-context>
-              </div>
-            </template>
-            <div shopify-loading-placeholder>Loading this section.</div>
-          </shopify-context>
-        </div>
   </template>
 
   <script>
-    // Single switch. false = coming soon, no Shopify script, no Shopify requests.
+    // Only switch. false = coming soon, no Shopify script, no Shopify requests.
     const SHOP_ENABLED = false;
 
     if (SHOP_ENABLED) {
