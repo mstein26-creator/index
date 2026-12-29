@@ -8,34 +8,34 @@
 
   How to turn products on, in this order:
 
-  1. Collection handles. In <template id="shopify-catalog">, replace each
-     placeholder handle with the real handle from Shopify Admin,
-     Products, Collections. The handle is the slug in the collection URL.
-       placeholder-sealed-wax-pokemon-tcg   Sealed Wax: Pokémon & TCG
-       placeholder-sealed-wax-sports         Sealed Wax: Sports
+  Collection handles are already set:
+       sealed-wax-pokemon-tcg   Sealed Wax: Pokémon & TCG
+       sealed-wax-sports         Sealed Wax: Sports
      The online shop carries sealed wax only.
      The store domain is already set on shopify-store:
      store-domain="https://dqi02z-jz.myshopify.com"
+     Each collection requests first="60", sorted by title.
      No public access token is set. Add public-access-token on shopify-store
      only if you later need inventory counts, metafields, or customer accounts.
+     Sold out uses availableForSale. Customers see Sold out or In stock,
+     not a quantity.
 
-  2. The switch. Set SHOP_ENABLED to true. That is the only switch.
-     It mounts the template and inserts this script:
-     https://cdn.shopify.com/storefront/web-components.js
-     Components used: shopify-store, shopify-context, shopify-list-context,
-     shopify-data, shopify-money, shopify-media, shopify-variant-selector,
-     and shopify-cart. Keep the script URL inside the SHOP_ENABLED check.
+  Still needed before launch:
+  1. Storefront access. Bradley is deciding between removing the Online
+     Store password and adding a Headless public access token.
+  2. Enable local pickup in Shopify. Online orders are pickup only.
+  3. Connect shop.commonwealthcards.com and make it the primary domain.
+     Checkout is Shopify's secure checkout.
+  4. Set SHOP_ENABLED to true. That is the only switch. It mounts the
+     template and inserts https://cdn.shopify.com/storefront/web-components.js
+     Keep the script URL inside the SHOP_ENABLED check.
+  5. Remove the noindex meta tag, add shop.html to the header and footer
+     navigation, and add it to sitemap.xml.
 
-  3. Checkout domain. Checkout is hosted by Shopify. Connect
-     shop.commonwealthcards.com in the Shopify admin and make it the
-     store's primary domain before launch. The checkout link inside
-     shopify-cart, and shopify-store buyNow(), then open on that subdomain.
-     This file does not hardcode a checkout URL.
+  shop-preview.html is a private catalog preview. It is not linked from
+  the navigation. It uses the saved product list and does not call Shopify.
 
-  4. List the page. Remove the noindex meta tag, add shop.html to the
-     header and footer navigation, and add it to sitemap.xml.
-
-  Trade Night copy on this page says Friday, December 18, 2026, 6 to 10 PM.
+  Trade Night copy on this page says Friday, January 29, 2027, 6 to 10 PM.
   When that date changes, update it here too (see the note in index.html).
 -->
 <!DOCTYPE html>
@@ -1086,30 +1086,125 @@
       gap: 24px;
     }
 
+    .product-card {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .product-card h3 {
+      font-size: 1.15rem;
+      line-height: 1.25;
+    }
+
     .product-card .primary-button {
       width: 100%;
-      margin-top: 14px;
+      margin-top: auto;
     }
 
     .product-price {
       color: var(--silver);
       font-weight: 800;
-      margin-top: 8px;
+      margin: 0;
     }
 
-    .product-card shopify-media {
-      display: block;
+    .product-media {
+      position: relative;
       margin-bottom: 14px;
       border-radius: 12px;
       overflow: hidden;
-      background: rgba(8, 124, 255, 0.08);
       aspect-ratio: 1;
+      background:
+        radial-gradient(circle at 50% 30%, rgba(40, 168, 255, 0.22), transparent 55%),
+        linear-gradient(160deg, #0b1a33, #07101d);
+      border: 1px solid var(--line);
     }
 
-    .product-card shopify-media img {
+    .product-placeholder {
+      position: absolute;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      align-content: center;
+      gap: 10px;
+      padding: 16px;
+      text-align: center;
+    }
+
+    .product-placeholder img {
+      width: min(72%, 180px);
+      height: auto;
+      border-radius: 10px;
+    }
+
+    .product-placeholder span {
+      color: var(--blue-bright);
+      font-size: 0.78rem;
+      font-weight: 900;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+    }
+
+    .product-card shopify-media,
+    .product-media > img.product-photo {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+    }
+
+    .product-card shopify-media img,
+    .product-media > img.product-photo {
       width: 100%;
       height: 100%;
       object-fit: contain;
+    }
+
+    .product-media:has(shopify-media img) .product-placeholder,
+    .product-media:has(img.product-photo) .product-placeholder {
+      display: none;
+    }
+
+    .stock-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      align-items: baseline;
+      margin: 10px 0 14px;
+    }
+
+    .stock-status {
+      color: var(--blue-bright);
+      font-weight: 800;
+      font-size: 0.92rem;
+    }
+
+    .stock-status.sold-out {
+      color: #ffb4b4;
+    }
+
+    .product-card .primary-button:disabled {
+      cursor: not-allowed;
+      opacity: 0.55;
+      filter: none;
+      transform: none;
+    }
+
+    .pickup-note {
+      margin: 0 0 22px;
+      padding: 14px 16px;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: rgba(8, 124, 255, 0.08);
+      color: var(--silver);
+    }
+
+    .preview-banner {
+      padding: 10px 16px;
+      text-align: center;
+      background: #10233f;
+      color: var(--silver);
+      border-bottom: 1px solid var(--line);
+      font-weight: 800;
     }
 
     .product-card shopify-variant-selector {
@@ -1257,7 +1352,7 @@
         </div>
         <div class="stat">
           <strong>Trade Night</strong>
-          <span>Dec 18, 6 to 10 PM</span>
+          <span>Jan 29, 6 to 10 PM</span>
         </div>
         <div class="stat">
           <strong>Stafford, VA</strong>
@@ -1357,8 +1452,8 @@
 
         <div class="panel address-panel">
           <p class="eyebrow">Trade Night</p>
-          <h3>Friday, December 18, 2026, 6 to 10 PM</h3>
-          <p>The next Trade Night is Friday, December 18, 2026, 6 to 10 PM. Bring binders, slabs, singles, and sealed products. Free to attend.</p>
+          <h3>Friday, January 29, 2027, 6 to 10 PM</h3>
+          <p>The next Trade Night is Friday, January 29, 2027, 6 to 10 PM. Bring binders, slabs, singles, and sealed products. Free to attend.</p>
           <div class="contact-actions">
             <a class="primary-button" href="/trade-night.html">Trade Night details</a>
           </div>
@@ -1440,6 +1535,7 @@
       <div>
         <h4>Contact</h4>
         <p>Instagram: <a href="https://www.instagram.com/common_wealth_cards/" target="_blank" rel="noopener noreferrer">@Common_Wealth_Cards</a></p>
+        <p>eBay: <a href="https://www.ebay.com/str/micropiecessportscards" target="_blank" rel="noopener noreferrer">Shop Our eBay Store</a></p>
         <p>Phone: <a href="tel:+15409409107">(540) 940-9107</a></p>
         <p><a href="https://www.google.com/maps/dir/?api=1&amp;destination=Commonwealth+Cards%2C+3619+Richmond+Hwy+Ste+125%2C+Stafford%2C+VA+22554" target="_blank" rel="noopener noreferrer">3619 Richmond Hwy, Ste 125, Stafford, VA 22554</a></p>
         <p>Tue 11–4 • Wed–Fri 11–8 • Sat–Sun 8–5 • Mon Closed</p>
@@ -1464,33 +1560,44 @@
     <shopify-cart id="cart">
       <div slot="empty">Your cart is empty.</div>
       <div slot="checkout-button">Checkout</div>
+      <div slot="extension">Online orders are for in-store pickup only at Commonwealth Cards. We'll email you when your order is ready.</div>
     </shopify-cart>
 
+    <p class="pickup-note">Online orders are for in-store pickup only at Commonwealth Cards. We'll email you when your order is ready. Checkout goes to Shopify's secure checkout.</p>
     <div class="catalog-toolbar">
       <button type="button" class="secondary-button" onclick="getElementById('cart').showModal()">View cart</button>
     </div>
 
         <div class="catalog-block">
           <h2>Sealed Wax: Pokémon &amp; TCG</h2>
-          <!-- Placeholder collection handle: placeholder-sealed-wax-pokemon-tcg. Replace it before setting SHOP_ENABLED to true. -->
-          <shopify-context type="collection" handle="placeholder-sealed-wax-pokemon-tcg">
+          <shopify-context type="collection" handle="sealed-wax-pokemon-tcg">
             <template>
               <div class="product-grid">
-                <shopify-list-context type="product" query="collection.products" first="12">
+                <shopify-list-context type="product" query="collection.products" first="60" sort-key="TITLE">
                   <template>
                     <article class="panel product-card">
-                      <shopify-media
-                        query="product.selectedOrFirstAvailableVariant.image"
-                        width="400"
-                        height="400"
-                      ></shopify-media>
+                      <div class="product-media">
+                        <div class="product-placeholder" aria-hidden="true">
+                          <img src="common-wealth-logo.jpg" alt="">
+                          <span>Pokémon &amp; TCG</span>
+                        </div>
+                        <shopify-media
+                          query="product.featuredImage"
+                          width="400"
+                          height="400"
+                        ></shopify-media>
+                      </div>
                       <h3><shopify-data query="product.title"></shopify-data></h3>
-                      <p class="product-price">
-                        <shopify-money
-                          query="product.selectedOrFirstAvailableVariant.price"
-                          format="money_with_currency"
-                        ></shopify-money>
-                      </p>
+                      <div class="stock-row">
+                        <p class="product-price">
+                          <shopify-money
+                            query="product.selectedOrFirstAvailableVariant.price"
+                            format="money_with_currency"
+                          ></shopify-money>
+                        </p>
+                        <p class="stock-status" shopify-attr--hidden="!product.selectedOrFirstAvailableVariant.availableForSale">In stock</p>
+                        <p class="stock-status sold-out" shopify-attr--hidden="product.selectedOrFirstAvailableVariant.availableForSale">Sold out</p>
+                      </div>
                       <shopify-variant-selector></shopify-variant-selector>
                       <button
                         type="button"
@@ -1509,25 +1616,34 @@
 
         <div class="catalog-block">
           <h2>Sealed Wax: Sports</h2>
-          <!-- Placeholder collection handle: placeholder-sealed-wax-sports. Replace it before setting SHOP_ENABLED to true. -->
-          <shopify-context type="collection" handle="placeholder-sealed-wax-sports">
+          <shopify-context type="collection" handle="sealed-wax-sports">
             <template>
               <div class="product-grid">
-                <shopify-list-context type="product" query="collection.products" first="12">
+                <shopify-list-context type="product" query="collection.products" first="60" sort-key="TITLE">
                   <template>
                     <article class="panel product-card">
-                      <shopify-media
-                        query="product.selectedOrFirstAvailableVariant.image"
-                        width="400"
-                        height="400"
-                      ></shopify-media>
+                      <div class="product-media">
+                        <div class="product-placeholder" aria-hidden="true">
+                          <img src="common-wealth-logo.jpg" alt="">
+                          <span>Sports</span>
+                        </div>
+                        <shopify-media
+                          query="product.featuredImage"
+                          width="400"
+                          height="400"
+                        ></shopify-media>
+                      </div>
                       <h3><shopify-data query="product.title"></shopify-data></h3>
-                      <p class="product-price">
-                        <shopify-money
-                          query="product.selectedOrFirstAvailableVariant.price"
-                          format="money_with_currency"
-                        ></shopify-money>
-                      </p>
+                      <div class="stock-row">
+                        <p class="product-price">
+                          <shopify-money
+                            query="product.selectedOrFirstAvailableVariant.price"
+                            format="money_with_currency"
+                          ></shopify-money>
+                        </p>
+                        <p class="stock-status" shopify-attr--hidden="!product.selectedOrFirstAvailableVariant.availableForSale">In stock</p>
+                        <p class="stock-status sold-out" shopify-attr--hidden="product.selectedOrFirstAvailableVariant.availableForSale">Sold out</p>
+                      </div>
                       <shopify-variant-selector></shopify-variant-selector>
                       <button
                         type="button"

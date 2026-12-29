@@ -8,22 +8,27 @@ The shop page is built and not for sale yet. The online shop will carry sealed w
 
 While `SHOP_ENABLED` is `false`, the page shows an "Online shop coming soon" state only. It does not load the Shopify script, and it does not show products, prices, add to cart, or checkout.
 
+`shop-preview.html` is a private catalog preview for review. It is not linked from the navigation, it sends `noindex`, and it does not call Shopify. It renders the saved product list in `shop-preview-catalog.json` with the same card layout the live shop will use. Customers see the price and either In stock or Sold out. Quantity numbers are not shown. Products without a photo use a branded placeholder. A real photo replaces that placeholder once one is added.
+
+Online orders are for in-store pickup only at Commonwealth Cards. Checkout goes to Shopify's secure checkout.
+
 ### Turn products on
 
-Do these steps in order. The same notes are in the comment at the top of `shop.html`.
+Collection handles are already set in `<template id="shopify-catalog">`:
 
-1. **Collection handles.** In `<template id="shopify-catalog">`, replace each placeholder `handle` with the real collection handle from Shopify Admin → Products → Collections. The handle is the slug in the collection URL.
-   - `placeholder-sealed-wax-pokemon-tcg` — Sealed Wax: Pokémon & TCG
-   - `placeholder-sealed-wax-sports` — Sealed Wax: Sports
+- `sealed-wax-pokemon-tcg` — Sealed Wax: Pokémon & TCG
+- `sealed-wax-sports` — Sealed Wax: Sports
 
-   The store domain is already set on `<shopify-store store-domain="https://dqi02z-jz.myshopify.com">`. No public access token is set. Add `public-access-token` on `<shopify-store>` only if you later need inventory counts, metafields, or customer accounts.
+The store domain is already set on `<shopify-store store-domain="https://dqi02z-jz.myshopify.com">`. Each section requests up to 60 products, sorted by title, which covers the current catalog.
 
-2. **The switch.** In the script near the bottom of `shop.html`, set `SHOP_ENABLED` to `true`. That is the only switch. It mounts the template and inserts `https://cdn.shopify.com/storefront/web-components.js`. Until the flag is `true`, the browser does not request Shopify. Leave that script URL inside the `SHOP_ENABLED` check.
+These steps are still open, in this order:
 
-   The mounted components are `shopify-store`, `shopify-context` (one per collection handle), `shopify-list-context`, `shopify-data`, `shopify-money`, `shopify-media`, `shopify-variant-selector`, and `shopify-cart`. Each collection lists up to 12 products. Change `first="12"` on `shopify-list-context` to show a different number.
+1. **Storefront access.** The Storefront API is blocked while the Shopify Online Store is password-locked. Bradley is deciding between removing the Online Store password and adding a Headless public access token on `<shopify-store>`.
+2. **Local pickup.** Enable local pickup in Shopify. Online orders are pickup only. There is no shipping for now.
+3. **Checkout domain.** Connect `shop.commonwealthcards.com` in the Shopify admin and make it the store's primary domain. The checkout link inside `<shopify-cart>`, and `shopify-store` `buyNow()`, then open on that subdomain. Checkout is Shopify's secure checkout. This page does not hardcode a checkout URL.
+4. **The switch.** In the script near the bottom of `shop.html`, set `SHOP_ENABLED` to `true`. That is the only switch. It mounts the template and inserts `https://cdn.shopify.com/storefront/web-components.js`. Until the flag is `true`, the browser does not request Shopify. Leave that script URL inside the `SHOP_ENABLED` check.
+5. **List the page.** Remove `<meta name="robots" content="noindex, follow" />` from `shop.html`, add the page to the header and footer navigation, and add `https://commonwealthcards.com/shop.html` to `sitemap.xml`. Leave `shop-preview.html` unlisted.
 
-3. **Checkout domain.** Checkout is hosted by Shopify, not by this site. Connect `shop.commonwealthcards.com` in the Shopify admin and make it the store's primary domain before launch. The checkout link inside `<shopify-cart>`, and `shopify-store` `buyNow()`, then open on that subdomain. This page does not hardcode a checkout URL.
+No public access token is set. Add `public-access-token` on `<shopify-store>` only if the Headless token is the access path Bradley chooses, or later if inventory counts, metafields, or customer accounts are needed. Sold-out cards use `availableForSale` and do not show a quantity.
 
-4. **List the page.** Remove `<meta name="robots" content="noindex, follow" />` from `shop.html`, add the page to the header and footer navigation, and add `https://commonwealthcards.com/shop.html` to `sitemap.xml`.
-
-Trade Night copy on the shop page says Friday, December 18, 2026, 6 to 10 PM. When that date changes, update it on `shop.html` too.
+Trade Night copy on the shop page says Friday, January 29, 2027, 6 to 10 PM. When that date changes, update it on `shop.html` and `shop-preview.html` too.
