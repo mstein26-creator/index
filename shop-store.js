@@ -153,7 +153,61 @@
     return url.href;
   }
 
+  const CHECKOUT_EVENT_TIMEOUT_MS = 1000;
+
+  function reportBeginCheckout(cart, onDone) {
+    let finished = false;
+    function done() {
+      if (finished) return;
+      finished = true;
+      onDone();
+    }
+
+    try {
+      if (typeof gtag !== "function") {
+        done();
+        return;
+      }
+      const lines = cart && cart.lines ? cart.lines : [];
+      const items = [];
+      let value = 0;
+      lines.forEach(function (line) {
+        const price = Number(line && line.price);
+        const quantity = Number(line && line.quantity);
+        if (!Number.isFinite(quantity) || quantity <= 0) return;
+        const unitPrice = Number.isFinite(price) && price >= 0 ? price : 0;
+        value += unitPrice * quantity;
+        items.push({
+          item_id: String((line && (line.variantId || line.id)) || ""),
+          item_name: String((line && line.title) || "Item"),
+          price: unitPrice,
+          quantity: quantity,
+        });
+      });
+      if (!items.length) {
+        done();
+        return;
+      }
+      const timer = window.setTimeout(done, CHECKOUT_EVENT_TIMEOUT_MS);
+      gtag("event", "begin_checkout", {
+        send_to: "G-N5RHCMXCWV",
+        currency: "USD",
+        value: Math.round(value * 100) / 100,
+        items: items,
+        event_callback: function () {
+          window.clearTimeout(timer);
+          done();
+        },
+        event_timeout: CHECKOUT_EVENT_TIMEOUT_MS,
+      });
+    } catch (err) {
+      // Tracking must never block or break checkout.
+      done();
+    }
+  }
+
   function createStorefrontAdapter() {
+    let checkoutStarted = false;
     return {
       preview: false,
       async loadProducts() {
@@ -219,7 +273,12 @@
         return cartResult(removed.cartLinesRemove);
       },
       checkout(cart) {
-        window.location.assign(checkoutUrl(cart));
+        const href = checkoutUrl(cart);
+        if (checkoutStarted) return;
+        checkoutStarted = true;
+        reportBeginCheckout(cart, function () {
+          window.location.assign(href);
+        });
       },
     };
   }
