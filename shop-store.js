@@ -208,6 +208,18 @@
 
   function createStorefrontAdapter() {
     let checkoutStarted = false;
+    let checkoutResetTimer = null;
+
+    function resetCheckout() {
+      checkoutStarted = false;
+      if (checkoutResetTimer) {
+        window.clearTimeout(checkoutResetTimer);
+        checkoutResetTimer = null;
+      }
+    }
+
+    window.addEventListener("pageshow", resetCheckout);
+
     return {
       preview: false,
       async loadProducts() {
@@ -277,7 +289,14 @@
         if (checkoutStarted) return;
         checkoutStarted = true;
         reportBeginCheckout(cart, function () {
-          window.location.assign(href);
+          try {
+            window.location.assign(href);
+          } catch (err) {
+            resetCheckout();
+            throw err;
+          }
+          // If the shopper stays on this page, unlock Checkout again.
+          checkoutResetTimer = window.setTimeout(resetCheckout, 2500);
         });
       },
     };
