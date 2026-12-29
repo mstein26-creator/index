@@ -131,10 +131,11 @@
   function cartResult(payload) {
     userError(payload);
     const cart = cartFromApi(payload && payload.cart);
-    const warnings = ((payload && payload.warnings) || [])
-      .map(function (warning) { return warning && warning.message; })
-      .filter(Boolean);
-    if (warnings.length) cart.warning = warnings[0];
+    const warnings = ((payload && payload.warnings) || []).filter(function (warning) {
+      const code = warning && warning.code ? String(warning.code) : "";
+      return warning && warning.message && code.indexOf("DISCOUNT_") !== 0;
+    });
+    if (warnings.length) cart.warning = warnings[0].message;
     return cart;
   }
 
