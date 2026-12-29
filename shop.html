@@ -14,15 +14,16 @@
      The online shop carries sealed wax only.
      The store domain is already set on shopify-store:
      store-domain="https://dqi02z-jz.myshopify.com"
-     Each collection requests first="60", sorted by title.
-     No public access token is set. Add public-access-token on shopify-store
-     only if you later need inventory counts, metafields, or customer accounts.
-     Sold out uses availableForSale. Customers see Sold out or In stock,
-     not a quantity.
+     Each collection requests first="250", sorted by title, and loads the
+     next page while Shopify reports another page. Cards that are not
+     available for sale stay hidden, and they show again after a restock.
+     The public access token is not in this file yet. At go-live, add the
+     Headless channel public token as public-access-token on shopify-store.
+     The Online Store password stays on.
 
   Still needed before launch:
-  1. Storefront access. Bradley is deciding between removing the Online
-     Store password and adding a Headless public access token.
+  1. Storefront access. Use the Shopify Headless channel. Keep the Online
+     Store password. Add the public token at go-live.
   2. Enable local pickup in Shopify. Online orders are pickup only.
   3. Connect shop.commonwealthcards.com and make it the primary domain.
      Checkout is Shopify's secure checkout.
@@ -33,7 +34,8 @@
      navigation, and add it to sitemap.xml.
 
   shop-preview.html is a private catalog preview. It is not linked from
-  the navigation. It uses the saved product list and does not call Shopify.
+  the navigation. It uses the saved product list. Product photos load
+  from the Shopify CDN. The preview does not call the Storefront API.
 
   Trade Night copy on this page says Friday, January 29, 2027, 6 to 10 PM.
   When that date changes, update it here too (see the note in index.html).
@@ -1113,10 +1115,8 @@
       border-radius: 12px;
       overflow: hidden;
       aspect-ratio: 1;
-      background:
-        radial-gradient(circle at 50% 30%, rgba(40, 168, 255, 0.22), transparent 55%),
-        linear-gradient(160deg, #0b1a33, #07101d);
-      border: 1px solid var(--line);
+      background: #ffffff;
+      border: 1px solid rgba(133, 181, 255, 0.28);
     }
 
     .product-placeholder {
@@ -1137,7 +1137,7 @@
     }
 
     .product-placeholder span {
-      color: var(--blue-bright);
+      color: #0b3d86;
       font-size: 0.78rem;
       font-weight: 900;
       letter-spacing: 1.2px;
@@ -1251,6 +1251,30 @@
 
       .catalog-toolbar .secondary-button {
         width: 100%;
+      }
+
+      .product-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+      }
+
+      .product-card {
+        padding: 12px;
+      }
+
+      .product-card h3 {
+        font-size: 0.92rem;
+      }
+
+      .product-card .primary-button {
+        min-height: 44px;
+        padding: 0 10px;
+        font-size: 0.88rem;
+      }
+
+      .stock-row {
+        flex-wrap: wrap;
+        gap: 4px 8px;
       }
     }
   </style>
@@ -1573,9 +1597,9 @@
           <shopify-context type="collection" handle="sealed-wax-pokemon-tcg">
             <template>
               <div class="product-grid">
-                <shopify-list-context type="product" query="collection.products" first="60" sort-key="TITLE">
+                <shopify-list-context type="product" query="collection.products" first="250" sort-key="TITLE">
                   <template>
-                    <article class="panel product-card">
+                    <article class="panel product-card" shopify-attr--hidden="!product.availableForSale">
                       <div class="product-media">
                         <div class="product-placeholder" aria-hidden="true">
                           <img src="common-wealth-logo.jpg" alt="">
@@ -1619,9 +1643,9 @@
           <shopify-context type="collection" handle="sealed-wax-sports">
             <template>
               <div class="product-grid">
-                <shopify-list-context type="product" query="collection.products" first="60" sort-key="TITLE">
+                <shopify-list-context type="product" query="collection.products" first="250" sort-key="TITLE">
                   <template>
-                    <article class="panel product-card">
+                    <article class="panel product-card" shopify-attr--hidden="!product.availableForSale">
                       <div class="product-media">
                         <div class="product-placeholder" aria-hidden="true">
                           <img src="common-wealth-logo.jpg" alt="">
@@ -1677,6 +1701,15 @@
       const shopifyScript = document.createElement("script");
       shopifyScript.src = "https://cdn.shopify.com/storefront/web-components.js";
       shopifyScript.async = true;
+      shopifyScript.addEventListener("load", () => {
+        document.querySelectorAll("shopify-list-context").forEach((list) => {
+          list.addEventListener("shopify-list-context-update", (event) => {
+            if (event.detail && event.detail.hasNextPage && typeof list.nextPage === "function") {
+              list.nextPage();
+            }
+          });
+        });
+      });
       document.body.appendChild(shopifyScript);
     }
   </script>

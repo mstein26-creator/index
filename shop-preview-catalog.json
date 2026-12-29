@@ -4,93 +4,579 @@
       "handle": "sealed-wax-pokemon-tcg",
       "title": "Sealed Wax: Pokémon & TCG",
       "products": [
-        {"handle": "2020-pokemon-vivid-voltage-etb", "title": "2020 Pokémon Vivid Voltage ETB", "price": "160.00", "totalInventory": 1, "image": null},
-        {"handle": "2020-sword-shield-pokemon-booster-box-36-pack", "title": "2020 Sword & Shield Pokémon Booster Box (36 pack)", "price": "900.00", "totalInventory": 1, "image": null},
-        {"handle": "2021-magic-the-gathering-d-d-forgotten-realms-collector-booster-box", "title": "2021 Magic: The Gathering D&D Forgotten Realms Collector Booster Box", "price": "550.00", "totalInventory": 2, "image": null},
-        {"handle": "2023-pokemon-prismatic-accessory-pouch", "title": "2023 Pokémon Prismatic Accessory Pouch", "price": "85.00", "totalInventory": 1, "image": null},
-        {"handle": "2023-pokemon-prismatic-booster-bundle", "title": "2023 Pokémon Prismatic Booster Bundle", "price": "100.00", "totalInventory": 6, "image": null},
-        {"handle": "2024-pokemon-151-poster-collection", "title": "2024 Pokémon 151 Poster Collection", "price": "85.00", "totalInventory": 0, "image": null},
-        {"handle": "2024-pokemon-phantasmal-flames-booster-box", "title": "2024 Pokémon Phantasmal Flames Booster Box", "price": "375.00", "totalInventory": 1, "image": null},
-        {"handle": "2024-pokemon-surging-sparks-single-packs", "title": "2024 Pokémon Surging Sparks Booster Packs", "price": "10.00", "totalInventory": 484, "image": null},
-        {"handle": "2025-pokemon-black-bolt-white-flare-unova-premium-collection", "title": "2025 Pokémon Black Bolt & White Flare Unova Premium Collection", "price": "125.00", "totalInventory": 5, "image": null},
-        {"handle": "2025-pokemon-destined-rivals-booster-box", "title": "2025 Pokémon Destined Rivals Booster Box", "price": "375.00", "totalInventory": 4, "image": null},
-        {"handle": "2025-pokemon-destined-rivals-booster-bundle", "title": "2025 Pokémon Destined Rivals Booster Bundle", "price": "85.00", "totalInventory": 3, "image": null},
-        {"handle": "2025-pokemon-destined-rivals-booster-pack", "title": "2025 Pokémon Destined Rivals Booster Pack", "price": "12.00", "totalInventory": 1015, "image": null},
-        {"handle": "2025-pokemon-destined-rivals-etb", "title": "2025 Pokémon Destined Rivals ETB", "price": "125.00", "totalInventory": 2, "image": null},
-        {"handle": "2025-pokemon-journey-together-booster-pack", "title": "2025 Pokémon Journey Together Booster Pack", "price": "8.00", "totalInventory": 981, "image": null},
-        {"handle": "2025-pokemon-mega-evolution-booster-pack", "title": "2025 Pokémon Mega Evolution Booster Pack", "price": "10.00", "totalInventory": 1033, "image": null},
-        {"handle": "2025-pokemon-mega-evolution-etb", "title": "2025 Pokémon Mega Evolution ETB", "price": "125.00", "totalInventory": 20, "image": null},
-        {"handle": "2025-pokemon-mega-lucario-ex-box", "title": "2025 Pokémon Mega Lucario Ex Box", "price": "65.00", "totalInventory": 1, "image": null},
-        {"handle": "2025-pokemon-paldean-fates-etb", "title": "2025 Pokémon Paldean Fates ETB", "price": "450.00", "totalInventory": 9, "image": null},
-        {"handle": "2025-pokemon-paldean-fates-quaquaval-ex-box", "title": "2025 Pokémon Paldean Fates Quaquaval Ex Box", "price": "250.00", "totalInventory": 1, "image": null},
-        {"handle": "2025-pokemon-phantasmal-flames-booster-pack", "title": "2025 Pokémon Phantasmal Flames Booster Pack", "price": "13.00", "totalInventory": 457, "image": null},
-        {"handle": "2025-pokemon-phantasmal-flames-etb", "title": "2025 Pokémon Phantasmal Flames ETB", "price": "175.00", "totalInventory": 51, "image": null},
-        {"handle": "2025-pokemon-prismatic-evolutions-booster-pack", "title": "2025 Pokémon Prismatic Evolutions Booster Pack", "price": "16.00", "totalInventory": 12, "image": null},
-        {"handle": "2025-pokemon-surging-sparks-etb", "title": "2025 Pokémon Surging Sparks ETB", "price": "150.00", "totalInventory": 10, "image": null},
-        {"handle": "2025-pokemon-twilight-masquerade-etb", "title": "2025 Pokémon Twilight Masquerade ETB", "price": "130.00", "totalInventory": 9, "image": null},
-        {"handle": "2026-magic-the-gathering-marvel-super-heroes-collector-booster-box", "title": "2026 Magic: The Gathering Marvel Super Heroes Collector Booster Box", "price": "500.00", "totalInventory": 2, "image": null},
-        {"handle": "2026-magic-the-gathering-reality-fracture-booster-bundle", "title": "2026 Magic: The Gathering Reality Fracture Booster Bundle", "price": "50.00", "totalInventory": 10, "image": null},
-        {"handle": "2026-magic-the-gathering-reality-fracture-collector-booster-box", "title": "2026 Magic: The Gathering Reality Fracture Collector Booster Box", "price": "400.00", "totalInventory": 3, "image": null},
-        {"handle": "2026-magic-the-gathering-secrets-of-strixhaven-collector-booster-box", "title": "2026 Magic: The Gathering Secrets of Strixhaven Collector Booster Box", "price": "550.00", "totalInventory": 5, "image": null},
-        {"handle": "2026-magic-the-gathering-star-trek-collector-booster-box", "title": "2026 Magic: The Gathering Star Trek Collector Booster Box", "price": "425.00", "totalInventory": 5, "image": null},
-        {"handle": "2026-one-piece-op-16-the-time-of-battle-booster-box", "title": "2026 One Piece OP-16 The Time of Battle Booster Box", "price": "240.00", "totalInventory": 4, "image": null},
-        {"handle": "2026-one-piece-op-17-the-worlds-strongest-warriors-booster-box", "title": "2026 One Piece OP-17 The World's Strongest Warriors Booster Box", "price": "310.00", "totalInventory": 3, "image": null},
-        {"handle": "2026-one-piece-op-18-the-dominance-of-god-booster-box", "title": "2026 One Piece OP-18 The Dominance of God Booster Box", "price": "240.00", "totalInventory": 3, "image": null},
-        {"handle": "2026-one-piece-promotion-illustration-box-blue", "title": "2026 One Piece Promotion Illustration Box Blue", "price": "40.00", "totalInventory": 4, "image": null},
-        {"handle": "2026-one-piece-promotion-illustration-box-pink", "title": "2026 One Piece Promotion Illustration Box Pink", "price": "40.00", "totalInventory": 5, "image": null},
-        {"handle": "2026-pokemon-30th-anniversary-booster-pack", "title": "2026 Pokémon 30th Anniversary Booster Pack", "price": "10.00", "totalInventory": 80, "image": null},
-        {"handle": "2026-pokemon-30th-anniversary-day-upc", "title": "2026 Pokémon 30th Anniversary Day UPC", "price": "340.00", "totalInventory": 5, "image": null},
-        {"handle": "2026-pokemon-30th-anniversary-etb", "title": "2026 Pokémon 30th Anniversary ETB", "price": "150.00", "totalInventory": 4, "image": null},
-        {"handle": "2026-pokemon-30th-anniversary-greninja-box", "title": "2026 Pokémon 30th Anniversary Greninja Box", "price": "65.00", "totalInventory": 14, "image": null},
-        {"handle": "2026-pokemon-30th-anniversary-night-upc", "title": "2026 Pokémon 30th Anniversary Night UPC", "price": "360.00", "totalInventory": 6, "image": null},
-        {"handle": "2026-pokemon-30th-anniversary-sylveon-box", "title": "2026 Pokémon 30th Anniversary Sylveon Box", "price": "65.00", "totalInventory": 9, "image": null},
-        {"handle": "2026-pokemon-30th-anniversary-tech-sticker-collection", "title": "2026 Pokémon 30th Anniversary Tech Sticker Collection", "price": "45.00", "totalInventory": 10, "image": null},
-        {"handle": "2026-pokemon-chaos-rising-booster-bundle", "title": "2026 Pokémon Chaos Rising Booster Bundle", "price": "40.00", "totalInventory": 4, "image": null},
-        {"handle": "2026-pokemon-chaos-rising-booster-pack", "title": "2026 Pokémon Chaos Rising Booster Pack", "price": "7.00", "totalInventory": 15, "image": null},
-        {"handle": "2026-pokemon-delta-reign-booster-box", "title": "2026 Pokémon Delta Reign Booster Box", "price": "200.00", "totalInventory": 16, "image": null},
-        {"handle": "2026-pokemon-delta-reign-booster-bundle", "title": "2026 Pokémon Delta Reign Booster Bundle", "price": "50.00", "totalInventory": 2, "image": null},
-        {"handle": "2026-pokemon-delta-reign-booster-pack", "title": "2026 Pokémon Delta Reign Booster Pack", "price": "8.00", "totalInventory": 46, "image": null},
-        {"handle": "2026-pokemon-delta-reign-etb", "title": "2026 Pokémon Delta Reign ETB", "price": "90.00", "totalInventory": 18, "image": null},
-        {"handle": "2026-pokemon-delta-reign-sleeved-blister-packs", "title": "2026 Pokémon Delta Reign Sleeved Blister Packs", "price": "8.00", "totalInventory": 297, "image": null},
-        {"handle": "2026-pokemon-perfect-order-booster-bundle", "title": "2026 Pokémon Perfect Order Booster Bundle", "price": "40.00", "totalInventory": 4, "image": null},
-        {"handle": "2026-pokemon-perfect-order-booster-pack", "title": "2026 Pokémon Perfect Order Booster Pack", "price": "6.00", "totalInventory": 13, "image": null},
-        {"handle": "2026-pokemon-pitch-black-etb", "title": "2026 Pokémon Pitch Black ETB", "price": "80.00", "totalInventory": 1, "image": null}
+        {
+          "handle": "2020-pokemon-vivid-voltage-etb",
+          "title": "2020 Pokémon Vivid Voltage ETB",
+          "price": "160.00",
+          "totalInventory": 1,
+          "image": "https://cdn.shopify.com/s/files/1/0804/9436/2856/files/2020-pokemon-vivid-voltage-etb.jpg?v=1798513139"
+        },
+        {
+          "handle": "2020-sword-shield-pokemon-booster-box-36-pack",
+          "title": "2020 Sword & Shield Pokémon Booster Box (36 pack)",
+          "price": "900.00",
+          "totalInventory": 1,
+          "image": "https://cdn.shopify.com/s/files/1/0804/9436/2856/files/2020-sword-shield-pokemon-booster-box-36-pack.jpg?v=1798513141"
+        },
+        {
+          "handle": "2021-magic-the-gathering-d-d-forgotten-realms-collector-booster-box",
+          "title": "2021 Magic: The Gathering D&D Forgotten Realms Collector Booster Box",
+          "price": "550.00",
+          "totalInventory": 2,
+          "image": "https://cdn.shopify.com/s/files/1/0804/9436/2856/files/2021-magic-the-gathering-d-d-forgotten-realms-collector-booster-box.jpg?v=1798513141"
+        },
+        {
+          "handle": "2023-pokemon-prismatic-accessory-pouch",
+          "title": "2023 Pokémon Prismatic Accessory Pouch",
+          "price": "85.00",
+          "totalInventory": 1,
+          "image": "https://cdn.shopify.com/s/files/1/0804/9436/2856/files/2023-pokemon-prismatic-accessory-pouch.jpg?v=1798513141"
+        },
+        {
+          "handle": "2023-pokemon-prismatic-booster-bundle",
+          "title": "2023 Pokémon Prismatic Booster Bundle",
+          "price": "100.00",
+          "totalInventory": 6,
+          "image": "https://cdn.shopify.com/s/files/1/0804/9436/2856/files/2023-pokemon-prismatic-booster-bundle.jpg?v=1798513141"
+        },
+        {
+          "handle": "2024-pokemon-151-poster-collection",
+          "title": "2024 Pokémon 151 Poster Collection",
+          "price": "85.00",
+          "totalInventory": 0,
+          "image": "https://cdn.shopify.com/s/files/1/0804/9436/2856/files/2024-pokemon-151-poster-collection.jpg?v=1798513142"
+        },
+        {
+          "handle": "2024-pokemon-phantasmal-flames-booster-box",
+          "title": "2024 Pokémon Phantasmal Flames Booster Box",
+          "price": "375.00",
+          "totalInventory": 1,
+          "image": "https://cdn.shopify.com/s/files/1/0804/9436/2856/files/2024-pokemon-phantasmal-flames-booster-box.jpg?v=1798513142"
+        },
+        {
+          "handle": "2024-pokemon-surging-sparks-single-packs",
+          "title": "2024 Pokémon Surging Sparks Booster Packs",
+          "price": "10.00",
+          "totalInventory": 484,
+          "image": "https://cdn.shopify.com/s/files/1/0804/9436/2856/files/2024-pokemon-surging-sparks-single-packs.jpg?v=1798513142"
+        },
+        {
+          "handle": "2025-pokemon-black-bolt-white-flare-unova-premium-collection",
+          "title": "2025 Pokémon Black Bolt & White Flare Unova Premium Collection",
+          "price": "125.00",
+          "totalInventory": 5,
+          "image": "https://cdn.shopify.com/s/files/1/0804/9436/2856/files/2025-pokemon-black-bolt-white-flare-unova-premium-collection.jpg?v=1798513142"
+        },
+        {
+          "handle": "2025-pokemon-destined-rivals-booster-box",
+          "title": "2025 Pokémon Destined Rivals Booster Box",
+          "price": "375.00",
+          "totalInventory": 4,
+          "image": "https://cdn.shopify.com/s/files/1/0804/9436/2856/files/2025-pokemon-destined-rivals-booster-box.jpg?v=1798513142"
+        },
+        {
+          "handle": "2025-pokemon-destined-rivals-booster-bundle",
+          "title": "2025 Pokémon Destined Rivals Booster Bundle",
+          "price": "85.00",
+          "totalInventory": 3,
+          "image": "https://cdn.shopify.com/s/files/1/0804/9436/2856/files/2025-pokemon-destined-rivals-booster-bundle.jpg?v=1798513142"
+        },
+        {
+          "handle": "2025-pokemon-destined-rivals-booster-pack",
+          "title": "2025 Pokémon Destined Rivals Booster Pack",
+          "price": "12.00",
+          "totalInventory": 1015,
+          "image": "https://cdn.shopify.com/s/files/1/0804/9436/2856/files/2025-pokemon-destined-rivals-booster-pack.jpg?v=1798513143"
+        },
+        {
+          "handle": "2025-pokemon-destined-rivals-etb",
+          "title": "2025 Pokémon Destined Rivals ETB",
+          "price": "125.00",
+          "totalInventory": 2,
+          "image": "https://cdn.shopify.com/s/files/1/0804/9436/2856/files/2025-pokemon-destined-rivals-etb.jpg?v=1798513143"
+        },
+        {
+          "handle": "2025-pokemon-journey-together-booster-pack",
+          "title": "2025 Pokémon Journey Together Booster Pack",
+          "price": "8.00",
+          "totalInventory": 981,
+          "image": "https://cdn.shopify.com/s/files/1/0804/9436/2856/files/2025-pokemon-journey-together-booster-pack.jpg?v=1798513143"
+        },
+        {
+          "handle": "2025-pokemon-mega-evolution-booster-pack",
+          "title": "2025 Pokémon Mega Evolution Booster Pack",
+          "price": "10.00",
+          "totalInventory": 1033,
+          "image": "https://cdn.shopify.com/s/files/1/0804/9436/2856/files/2025-pokemon-mega-evolution-booster-pack.jpg?v=1798513143"
+        },
+        {
+          "handle": "2025-pokemon-mega-evolution-etb",
+          "title": "2025 Pokémon Mega Evolution ETB",
+          "price": "125.00",
+          "totalInventory": 20,
+          "image": null
+        },
+        {
+          "handle": "2025-pokemon-mega-lucario-ex-box",
+          "title": "2025 Pokémon Mega Lucario Ex Box",
+          "price": "65.00",
+          "totalInventory": 1,
+          "image": "https://cdn.shopify.com/s/files/1/0804/9436/2856/files/2025-pokemon-mega-lucario-ex-box.jpg?v=1798513143"
+        },
+        {
+          "handle": "2025-pokemon-paldean-fates-etb",
+          "title": "2025 Pokémon Paldean Fates ETB",
+          "price": "450.00",
+          "totalInventory": 9,
+          "image": "https://cdn.shopify.com/s/files/1/0804/9436/2856/files/2025-pokemon-paldean-fates-etb.jpg?v=1798513145"
+        },
+        {
+          "handle": "2025-pokemon-paldean-fates-quaquaval-ex-box",
+          "title": "2025 Pokémon Paldean Fates Quaquaval Ex Box",
+          "price": "250.00",
+          "totalInventory": 1,
+          "image": "https://cdn.shopify.com/s/files/1/0804/9436/2856/files/2025-pokemon-paldean-fates-quaquaval-ex-box.jpg?v=1798513145"
+        },
+        {
+          "handle": "2025-pokemon-phantasmal-flames-booster-pack",
+          "title": "2025 Pokémon Phantasmal Flames Booster Pack",
+          "price": "13.00",
+          "totalInventory": 457,
+          "image": "https://cdn.shopify.com/s/files/1/0804/9436/2856/files/2025-pokemon-phantasmal-flames-booster-pack.jpg?v=1798513146"
+        },
+        {
+          "handle": "2025-pokemon-phantasmal-flames-etb",
+          "title": "2025 Pokémon Phantasmal Flames ETB",
+          "price": "175.00",
+          "totalInventory": 51,
+          "image": "https://cdn.shopify.com/s/files/1/0804/9436/2856/files/2025-pokemon-phantasmal-flames-etb.jpg?v=1798513145"
+        },
+        {
+          "handle": "2025-pokemon-prismatic-evolutions-booster-pack",
+          "title": "2025 Pokémon Prismatic Evolutions Booster Pack",
+          "price": "16.00",
+          "totalInventory": 12,
+          "image": "https://cdn.shopify.com/s/files/1/0804/9436/2856/files/2025-pokemon-prismatic-evolutions-booster-pack.jpg?v=1798513146"
+        },
+        {
+          "handle": "2025-pokemon-surging-sparks-etb",
+          "title": "2025 Pokémon Surging Sparks ETB",
+          "price": "150.00",
+          "totalInventory": 10,
+          "image": "https://cdn.shopify.com/s/files/1/0804/9436/2856/files/2025-pokemon-surging-sparks-etb.jpg?v=1798513146"
+        },
+        {
+          "handle": "2025-pokemon-twilight-masquerade-etb",
+          "title": "2025 Pokémon Twilight Masquerade ETB",
+          "price": "130.00",
+          "totalInventory": 9,
+          "image": "https://cdn.shopify.com/s/files/1/0804/9436/2856/files/2025-pokemon-twilight-masquerade-etb.jpg?v=1798513146"
+        },
+        {
+          "handle": "2026-magic-the-gathering-marvel-super-heroes-collector-booster-box",
+          "title": "2026 Magic: The Gathering Marvel Super Heroes Collector Booster Box",
+          "price": "500.00",
+          "totalInventory": 2,
+          "image": "https://cdn.shopify.com/s/files/1/0804/9436/2856/files/2026-magic-the-gathering-marvel-super-heroes-collector-booster-box.jpg?v=1798513146"
+        },
+        {
+          "handle": "2026-magic-the-gathering-reality-fracture-booster-bundle",
+          "title": "2026 Magic: The Gathering Reality Fracture Booster Bundle",
+          "price": "50.00",
+          "totalInventory": 10,
+          "image": "https://cdn.shopify.com/s/files/1/0804/9436/2856/files/2026-magic-the-gathering-reality-fracture-booster-bundle.jpg?v=1798513146"
+        },
+        {
+          "handle": "2026-magic-the-gathering-reality-fracture-collector-booster-box",
+          "title": "2026 Magic: The Gathering Reality Fracture Collector Booster Box",
+          "price": "400.00",
+          "totalInventory": 3,
+          "image": "https://cdn.shopify.com/s/files/1/0804/9436/2856/files/2026-magic-the-gathering-reality-fracture-collector-booster-box.jpg?v=1798513146"
+        },
+        {
+          "handle": "2026-magic-the-gathering-secrets-of-strixhaven-collector-booster-box",
+          "title": "2026 Magic: The Gathering Secrets of Strixhaven Collector Booster Box",
+          "price": "550.00",
+          "totalInventory": 5,
+          "image": "https://cdn.shopify.com/s/files/1/0804/9436/2856/files/2026-magic-the-gathering-secrets-of-strixhaven-collector-booster-box.jpg?v=1798513147"
+        },
+        {
+          "handle": "2026-magic-the-gathering-star-trek-collector-booster-box",
+          "title": "2026 Magic: The Gathering Star Trek Collector Booster Box",
+          "price": "425.00",
+          "totalInventory": 5,
+          "image": "https://cdn.shopify.com/s/files/1/0804/9436/2856/files/2026-magic-the-gathering-star-trek-collector-booster-box.jpg?v=1798513147"
+        },
+        {
+          "handle": "2026-one-piece-op-16-the-time-of-battle-booster-box",
+          "title": "2026 One Piece OP-16 The Time of Battle Booster Box",
+          "price": "240.00",
+          "totalInventory": 4,
+          "image": "https://cdn.shopify.com/s/files/1/0804/9436/2856/files/2026-one-piece-op-16-the-time-of-battle-booster-box.jpg?v=1798513147"
+        },
+        {
+          "handle": "2026-one-piece-op-17-the-worlds-strongest-warriors-booster-box",
+          "title": "2026 One Piece OP-17 The World's Strongest Warriors Booster Box",
+          "price": "310.00",
+          "totalInventory": 3,
+          "image": "https://cdn.shopify.com/s/files/1/0804/9436/2856/files/2026-one-piece-op-17-the-worlds-strongest-warriors-booster-box.jpg?v=1798513147"
+        },
+        {
+          "handle": "2026-one-piece-op-18-the-dominance-of-god-booster-box",
+          "title": "2026 One Piece OP-18 The Dominance of God Booster Box",
+          "price": "240.00",
+          "totalInventory": 3,
+          "image": "https://cdn.shopify.com/s/files/1/0804/9436/2856/files/2026-one-piece-op-18-the-dominance-of-god-booster-box.jpg?v=1798513147"
+        },
+        {
+          "handle": "2026-one-piece-promotion-illustration-box-blue",
+          "title": "2026 One Piece Promotion Illustration Box Blue",
+          "price": "40.00",
+          "totalInventory": 4,
+          "image": "https://cdn.shopify.com/s/files/1/0804/9436/2856/files/2026-one-piece-promotion-illustration-box-blue.jpg?v=1798513149"
+        },
+        {
+          "handle": "2026-one-piece-promotion-illustration-box-pink",
+          "title": "2026 One Piece Promotion Illustration Box Pink",
+          "price": "40.00",
+          "totalInventory": 5,
+          "image": "https://cdn.shopify.com/s/files/1/0804/9436/2856/files/2026-one-piece-promotion-illustration-box-pink.jpg?v=1798513149"
+        },
+        {
+          "handle": "2026-pokemon-30th-anniversary-booster-pack",
+          "title": "2026 Pokémon 30th Anniversary Booster Pack",
+          "price": "10.00",
+          "totalInventory": 80,
+          "image": "https://cdn.shopify.com/s/files/1/0804/9436/2856/files/2026-pokemon-30th-anniversary-booster-pack.jpg?v=1798513149"
+        },
+        {
+          "handle": "2026-pokemon-30th-anniversary-day-upc",
+          "title": "2026 Pokémon 30th Anniversary Day UPC",
+          "price": "340.00",
+          "totalInventory": 5,
+          "image": "https://cdn.shopify.com/s/files/1/0804/9436/2856/files/2026-pokemon-30th-anniversary-day-upc.jpg?v=1798513149"
+        },
+        {
+          "handle": "2026-pokemon-30th-anniversary-etb",
+          "title": "2026 Pokémon 30th Anniversary ETB",
+          "price": "150.00",
+          "totalInventory": 4,
+          "image": "https://cdn.shopify.com/s/files/1/0804/9436/2856/files/2026-pokemon-30th-anniversary-etb.jpg?v=1798513150"
+        },
+        {
+          "handle": "2026-pokemon-30th-anniversary-greninja-box",
+          "title": "2026 Pokémon 30th Anniversary Greninja Box",
+          "price": "65.00",
+          "totalInventory": 14,
+          "image": "https://cdn.shopify.com/s/files/1/0804/9436/2856/files/2026-pokemon-30th-anniversary-greninja-box.jpg?v=1798513150"
+        },
+        {
+          "handle": "2026-pokemon-30th-anniversary-night-upc",
+          "title": "2026 Pokémon 30th Anniversary Night UPC",
+          "price": "360.00",
+          "totalInventory": 6,
+          "image": "https://cdn.shopify.com/s/files/1/0804/9436/2856/files/2026-pokemon-30th-anniversary-night-upc.jpg?v=1798513150"
+        },
+        {
+          "handle": "2026-pokemon-30th-anniversary-sylveon-box",
+          "title": "2026 Pokémon 30th Anniversary Sylveon Box",
+          "price": "65.00",
+          "totalInventory": 9,
+          "image": "https://cdn.shopify.com/s/files/1/0804/9436/2856/files/2026-pokemon-30th-anniversary-sylveon-box.jpg?v=1798513150"
+        },
+        {
+          "handle": "2026-pokemon-30th-anniversary-tech-sticker-collection",
+          "title": "2026 Pokémon 30th Anniversary Tech Sticker Collection",
+          "price": "45.00",
+          "totalInventory": 10,
+          "image": null
+        },
+        {
+          "handle": "2026-pokemon-chaos-rising-booster-bundle",
+          "title": "2026 Pokémon Chaos Rising Booster Bundle",
+          "price": "40.00",
+          "totalInventory": 4,
+          "image": "https://cdn.shopify.com/s/files/1/0804/9436/2856/files/2026-pokemon-chaos-rising-booster-bundle.jpg?v=1798513150"
+        },
+        {
+          "handle": "2026-pokemon-chaos-rising-booster-pack",
+          "title": "2026 Pokémon Chaos Rising Booster Pack",
+          "price": "7.00",
+          "totalInventory": 15,
+          "image": "https://cdn.shopify.com/s/files/1/0804/9436/2856/files/2026-pokemon-chaos-rising-booster-pack.jpg?v=1798513150"
+        },
+        {
+          "handle": "2026-pokemon-delta-reign-booster-box",
+          "title": "2026 Pokémon Delta Reign Booster Box",
+          "price": "200.00",
+          "totalInventory": 16,
+          "image": "https://cdn.shopify.com/s/files/1/0804/9436/2856/files/2026-pokemon-delta-reign-booster-box.jpg?v=1798513150"
+        },
+        {
+          "handle": "2026-pokemon-delta-reign-booster-bundle",
+          "title": "2026 Pokémon Delta Reign Booster Bundle",
+          "price": "50.00",
+          "totalInventory": 2,
+          "image": "https://cdn.shopify.com/s/files/1/0804/9436/2856/files/2026-pokemon-delta-reign-booster-bundle.jpg?v=1798513151"
+        },
+        {
+          "handle": "2026-pokemon-delta-reign-booster-pack",
+          "title": "2026 Pokémon Delta Reign Booster Pack",
+          "price": "8.00",
+          "totalInventory": 46,
+          "image": "https://cdn.shopify.com/s/files/1/0804/9436/2856/files/2026-pokemon-delta-reign-booster-pack.jpg?v=1798513151"
+        },
+        {
+          "handle": "2026-pokemon-delta-reign-etb",
+          "title": "2026 Pokémon Delta Reign ETB",
+          "price": "90.00",
+          "totalInventory": 18,
+          "image": "https://cdn.shopify.com/s/files/1/0804/9436/2856/files/2026-pokemon-delta-reign-etb.jpg?v=1798513151"
+        },
+        {
+          "handle": "2026-pokemon-delta-reign-sleeved-blister-packs",
+          "title": "2026 Pokémon Delta Reign Sleeved Blister Packs",
+          "price": "8.00",
+          "totalInventory": 297,
+          "image": "https://cdn.shopify.com/s/files/1/0804/9436/2856/files/2026-pokemon-delta-reign-sleeved-blister-packs.jpg?v=1798513151"
+        },
+        {
+          "handle": "2026-pokemon-perfect-order-booster-bundle",
+          "title": "2026 Pokémon Perfect Order Booster Bundle",
+          "price": "40.00",
+          "totalInventory": 4,
+          "image": "https://cdn.shopify.com/s/files/1/0804/9436/2856/files/2026-pokemon-perfect-order-booster-bundle.jpg?v=1798513153"
+        },
+        {
+          "handle": "2026-pokemon-perfect-order-booster-pack",
+          "title": "2026 Pokémon Perfect Order Booster Pack",
+          "price": "6.00",
+          "totalInventory": 13,
+          "image": "https://cdn.shopify.com/s/files/1/0804/9436/2856/files/2026-pokemon-perfect-order-booster-pack.jpg?v=1798513153"
+        },
+        {
+          "handle": "2026-pokemon-pitch-black-etb",
+          "title": "2026 Pokémon Pitch Black ETB",
+          "price": "80.00",
+          "totalInventory": 1,
+          "image": "https://cdn.shopify.com/s/files/1/0804/9436/2856/files/2026-pokemon-pitch-black-etb.jpg?v=1798513154"
+        }
       ]
     },
     {
       "handle": "sealed-wax-sports",
       "title": "Sealed Wax: Sports",
       "products": [
-        {"handle": "2023-sp-authentic-hockey-hobby-box", "title": "2023 SP Authentic Hockey Hobby Box", "price": "250.00", "totalInventory": 2, "image": null},
-        {"handle": "2024-prizm-draft-picks-basketball-blaster-box", "title": "2024 Prizm Draft Picks Basketball Blaster Box", "price": "45.00", "totalInventory": 2, "image": null},
-        {"handle": "2024-25-upper-deck-series-1-hockey-blaster-box", "title": "2024-25 Upper Deck Series 1 Hockey Blaster Box", "price": "35.00", "totalInventory": 1, "image": null},
-        {"handle": "2025-contenders-optic-football-hobby-box", "title": "2025 Contenders Optic Football Hobby Box", "price": "400.00", "totalInventory": 1, "image": null},
-        {"handle": "2025-mosaic-basketball-blaster-box", "title": "2025 Mosaic Basketball Blaster Box", "price": "40.00", "totalInventory": 2, "image": null},
-        {"handle": "2025-panini-prizm-football-mega-box-neon-green", "title": "2025 Panini Prizm Football Mega Box (Neon Green)", "price": "75.00", "totalInventory": 2, "image": null},
-        {"handle": "2025-topps-chrome-football-blaster-box", "title": "2025 Topps Chrome Football Blaster Box", "price": "65.00", "totalInventory": 2, "image": null},
-        {"handle": "2025-topps-chrome-football-hanger-box", "title": "2025 Topps Chrome Football Hanger Box", "price": "30.00", "totalInventory": 1, "image": null},
-        {"handle": "2026-bowman-baseball-mega-box", "title": "2026 Bowman Baseball Mega Box", "price": "80.00", "totalInventory": 1, "image": null},
-        {"handle": "2026-bowman-basketball-mega-box", "title": "2026 Bowman Basketball Mega Box", "price": "120.00", "totalInventory": 0, "image": null},
-        {"handle": "2026-donruss-holiday-football-blaster-box", "title": "2026 Donruss Holiday Football Blaster Box", "price": "40.00", "totalInventory": 3, "image": null},
-        {"handle": "2026-extended-series-hockey-blaster-box", "title": "2026 Extended Series Hockey Blaster Box", "price": "30.00", "totalInventory": 2, "image": null},
-        {"handle": "2026-parkhurst-hockey-hobby-box", "title": "2026 Parkhurst Hockey Hobby Box", "price": "165.00", "totalInventory": 2, "image": null},
-        {"handle": "2026-series-one-hockey-hobby-box", "title": "2026 Series One Hockey Hobby Box", "price": "140.00", "totalInventory": 2, "image": null},
-        {"handle": "2026-series-two-hockey-hobby-box", "title": "2026 Series Two Hockey Hobby Box", "price": "225.00", "totalInventory": 1, "image": null},
-        {"handle": "2026-signature-class-basketball-blaster-box", "title": "2026 Signature Class Basketball Blaster Box", "price": "65.00", "totalInventory": 0, "image": null},
-        {"handle": "2026-signature-series-basketball-hobby-box", "title": "2026 Signature Series Basketball Hobby Box", "price": "310.00", "totalInventory": 4, "image": null},
-        {"handle": "2026-tc-update-hobby-case-baseball-box", "title": "2026 TC Update Hobby Case Baseball Box", "price": "450.00", "totalInventory": 16, "image": null},
-        {"handle": "2026-topps-allen-ginter-black-baseball-box", "title": "2026 Topps Allen & Ginter Black Baseball Box", "price": "300.00", "totalInventory": 0, "image": null},
-        {"handle": "2026-topps-baseball-blaster-box", "title": "2026 Topps Baseball Blaster Box", "price": "40.00", "totalInventory": 1, "image": null},
-        {"handle": "2026-topps-chrome-baseball-hobby-box", "title": "2026 Topps Chrome Baseball Hobby Box", "price": "500.00", "totalInventory": 2, "image": null},
-        {"handle": "2026-topps-chrome-baseball-mega-box", "title": "2026 Topps Chrome Baseball Mega Box", "price": "100.00", "totalInventory": 1, "image": null},
-        {"handle": "2026-topps-chrome-basketball-mega-box", "title": "2026 Topps Chrome Basketball Mega Box", "price": "225.00", "totalInventory": 0, "image": null},
-        {"handle": "2026-topps-chrome-platinum-baseball-blaster-box", "title": "2026 Topps Chrome Platinum Baseball Blaster Box", "price": "70.00", "totalInventory": 10, "image": null},
-        {"handle": "2026-topps-finest-baseball-mega-box", "title": "2026 Topps Finest Baseball Mega Box", "price": "150.00", "totalInventory": 1, "image": null},
-        {"handle": "2026-topps-heritage-baseball-blaster-box", "title": "2026 Topps Heritage Baseball Blaster Box", "price": "50.00", "totalInventory": 2, "image": null},
-        {"handle": "2026-topps-heritage-baseball-mega-box", "title": "2026 Topps Heritage Baseball Mega Box", "price": "80.00", "totalInventory": 1, "image": null},
-        {"handle": "2026-topps-series-2-baseball-jumbo-box", "title": "2026 Topps Series 2 Baseball Jumbo Box", "price": "250.00", "totalInventory": 2, "image": null},
-        {"handle": "2026-topps-series-2-baseball-mega-box", "title": "2026 Topps Series 2 Baseball Mega Box", "price": "85.00", "totalInventory": 1, "image": null},
-        {"handle": "2026-27-mvp-hockey-hobby-box", "title": "2026-27 MVP Hockey Hobby Box", "price": "60.00", "totalInventory": 2, "image": null}
+        {
+          "handle": "2023-sp-authentic-hockey-hobby-box",
+          "title": "2023 SP Authentic Hockey Hobby Box",
+          "price": "250.00",
+          "totalInventory": 2,
+          "image": null
+        },
+        {
+          "handle": "2024-prizm-draft-picks-basketball-blaster-box",
+          "title": "2024 Prizm Draft Picks Basketball Blaster Box",
+          "price": "45.00",
+          "totalInventory": 2,
+          "image": "https://cdn.shopify.com/s/files/1/0804/9436/2856/files/2024-prizm-draft-picks-basketball-blaster-box.jpg?v=1798513154"
+        },
+        {
+          "handle": "2024-25-upper-deck-series-1-hockey-blaster-box",
+          "title": "2024-25 Upper Deck Series 1 Hockey Blaster Box",
+          "price": "35.00",
+          "totalInventory": 1,
+          "image": "https://cdn.shopify.com/s/files/1/0804/9436/2856/files/2024-25-upper-deck-series-1-hockey-blaster-box.jpg?v=1798513154"
+        },
+        {
+          "handle": "2025-contenders-optic-football-hobby-box",
+          "title": "2025 Contenders Optic Football Hobby Box",
+          "price": "400.00",
+          "totalInventory": 1,
+          "image": null
+        },
+        {
+          "handle": "2025-mosaic-basketball-blaster-box",
+          "title": "2025 Mosaic Basketball Blaster Box",
+          "price": "40.00",
+          "totalInventory": 2,
+          "image": "https://cdn.shopify.com/s/files/1/0804/9436/2856/files/2025-mosaic-basketball-blaster-box.jpg?v=1798513154"
+        },
+        {
+          "handle": "2025-panini-prizm-football-mega-box-neon-green",
+          "title": "2025 Panini Prizm Football Mega Box (Neon Green)",
+          "price": "75.00",
+          "totalInventory": 2,
+          "image": "https://cdn.shopify.com/s/files/1/0804/9436/2856/files/2025-panini-prizm-football-mega-box-neon-green.jpg?v=1798513154"
+        },
+        {
+          "handle": "2025-topps-chrome-football-blaster-box",
+          "title": "2025 Topps Chrome Football Blaster Box",
+          "price": "65.00",
+          "totalInventory": 2,
+          "image": "https://cdn.shopify.com/s/files/1/0804/9436/2856/files/2025-topps-chrome-football-blaster-box.jpg?v=1798513154"
+        },
+        {
+          "handle": "2025-topps-chrome-football-hanger-box",
+          "title": "2025 Topps Chrome Football Hanger Box",
+          "price": "30.00",
+          "totalInventory": 1,
+          "image": "https://cdn.shopify.com/s/files/1/0804/9436/2856/files/2025-topps-chrome-football-hanger-box.jpg?v=1798513155"
+        },
+        {
+          "handle": "2026-bowman-baseball-mega-box",
+          "title": "2026 Bowman Baseball Mega Box",
+          "price": "80.00",
+          "totalInventory": 1,
+          "image": "https://cdn.shopify.com/s/files/1/0804/9436/2856/files/2026-bowman-baseball-mega-box.jpg?v=1798513155"
+        },
+        {
+          "handle": "2026-bowman-basketball-mega-box",
+          "title": "2026 Bowman Basketball Mega Box",
+          "price": "120.00",
+          "totalInventory": 0,
+          "image": "https://cdn.shopify.com/s/files/1/0804/9436/2856/files/2026-bowman-basketball-mega-box.jpg?v=1798513155"
+        },
+        {
+          "handle": "2026-donruss-holiday-football-blaster-box",
+          "title": "2026 Donruss Holiday Football Blaster Box",
+          "price": "40.00",
+          "totalInventory": 3,
+          "image": "https://cdn.shopify.com/s/files/1/0804/9436/2856/files/2026-donruss-holiday-football-blaster-box.jpg?v=1798513155"
+        },
+        {
+          "handle": "2026-extended-series-hockey-blaster-box",
+          "title": "2026 Extended Series Hockey Blaster Box",
+          "price": "30.00",
+          "totalInventory": 2,
+          "image": "https://cdn.shopify.com/s/files/1/0804/9436/2856/files/2026-extended-series-hockey-blaster-box.jpg?v=1798513155"
+        },
+        {
+          "handle": "2026-parkhurst-hockey-hobby-box",
+          "title": "2026 Parkhurst Hockey Hobby Box",
+          "price": "165.00",
+          "totalInventory": 2,
+          "image": "https://cdn.shopify.com/s/files/1/0804/9436/2856/files/2026-parkhurst-hockey-hobby-box.jpg?v=1798513155"
+        },
+        {
+          "handle": "2026-series-one-hockey-hobby-box",
+          "title": "2026 Series One Hockey Hobby Box",
+          "price": "140.00",
+          "totalInventory": 2,
+          "image": "https://cdn.shopify.com/s/files/1/0804/9436/2856/files/2026-series-one-hockey-hobby-box.jpg?v=1798513156"
+        },
+        {
+          "handle": "2026-series-two-hockey-hobby-box",
+          "title": "2026 Series Two Hockey Hobby Box",
+          "price": "225.00",
+          "totalInventory": 1,
+          "image": "https://cdn.shopify.com/s/files/1/0804/9436/2856/files/2026-series-two-hockey-hobby-box.jpg?v=1798513157"
+        },
+        {
+          "handle": "2026-signature-class-basketball-blaster-box",
+          "title": "2026 Signature Class Basketball Blaster Box",
+          "price": "65.00",
+          "totalInventory": 0,
+          "image": "https://cdn.shopify.com/s/files/1/0804/9436/2856/files/2026-signature-class-basketball-blaster-box.jpg?v=1798513157"
+        },
+        {
+          "handle": "2026-signature-series-basketball-hobby-box",
+          "title": "2026 Signature Series Basketball Hobby Box",
+          "price": "310.00",
+          "totalInventory": 4,
+          "image": "https://cdn.shopify.com/s/files/1/0804/9436/2856/files/2026-signature-series-basketball-hobby-box.jpg?v=1798513158"
+        },
+        {
+          "handle": "2026-topps-allen-ginter-black-baseball-box",
+          "title": "2026 Topps Allen & Ginter Black Baseball Box",
+          "price": "300.00",
+          "totalInventory": 0,
+          "image": "https://cdn.shopify.com/s/files/1/0804/9436/2856/files/2026-topps-allen-ginter-black-baseball-box.jpg?v=1798513158"
+        },
+        {
+          "handle": "2026-topps-baseball-blaster-box",
+          "title": "2026 Topps Baseball Blaster Box",
+          "price": "40.00",
+          "totalInventory": 1,
+          "image": null
+        },
+        {
+          "handle": "2026-topps-chrome-baseball-hobby-box",
+          "title": "2026 Topps Chrome Baseball Hobby Box",
+          "price": "500.00",
+          "totalInventory": 2,
+          "image": "https://cdn.shopify.com/s/files/1/0804/9436/2856/files/2026-topps-chrome-baseball-hobby-box.jpg?v=1798513158"
+        },
+        {
+          "handle": "2026-topps-chrome-baseball-mega-box",
+          "title": "2026 Topps Chrome Baseball Mega Box",
+          "price": "100.00",
+          "totalInventory": 1,
+          "image": "https://cdn.shopify.com/s/files/1/0804/9436/2856/files/2026-topps-chrome-baseball-mega-box.jpg?v=1798513158"
+        },
+        {
+          "handle": "2026-topps-chrome-basketball-mega-box",
+          "title": "2026 Topps Chrome Basketball Mega Box",
+          "price": "225.00",
+          "totalInventory": 0,
+          "image": "https://cdn.shopify.com/s/files/1/0804/9436/2856/files/2026-topps-chrome-basketball-mega-box.jpg?v=1798513158"
+        },
+        {
+          "handle": "2026-topps-chrome-platinum-baseball-blaster-box",
+          "title": "2026 Topps Chrome Platinum Baseball Blaster Box",
+          "price": "70.00",
+          "totalInventory": 10,
+          "image": "https://cdn.shopify.com/s/files/1/0804/9436/2856/files/2026-topps-chrome-platinum-baseball-blaster-box.jpg?v=1798513158"
+        },
+        {
+          "handle": "2026-tc-update-hobby-case-baseball-box",
+          "title": "2026 Topps Chrome Update Hobby Baseball Box",
+          "price": "450.00",
+          "totalInventory": 16,
+          "image": "https://cdn.shopify.com/s/files/1/0804/9436/2856/files/2026-tc-update-hobby-case-baseball-box.jpg?v=1798513158"
+        },
+        {
+          "handle": "2026-topps-finest-baseball-mega-box",
+          "title": "2026 Topps Finest Baseball Mega Box",
+          "price": "150.00",
+          "totalInventory": 1,
+          "image": "https://cdn.shopify.com/s/files/1/0804/9436/2856/files/2026-topps-finest-baseball-mega-box.jpg?v=1798513159"
+        },
+        {
+          "handle": "2026-topps-heritage-baseball-blaster-box",
+          "title": "2026 Topps Heritage Baseball Blaster Box",
+          "price": "50.00",
+          "totalInventory": 2,
+          "image": "https://cdn.shopify.com/s/files/1/0804/9436/2856/files/2026-topps-heritage-baseball-blaster-box.jpg?v=1798513159"
+        },
+        {
+          "handle": "2026-topps-heritage-baseball-mega-box",
+          "title": "2026 Topps Heritage Baseball Mega Box",
+          "price": "80.00",
+          "totalInventory": 1,
+          "image": "https://cdn.shopify.com/s/files/1/0804/9436/2856/files/2026-topps-heritage-baseball-mega-box.jpg?v=1798513159"
+        },
+        {
+          "handle": "2026-topps-series-2-baseball-jumbo-box",
+          "title": "2026 Topps Series 2 Baseball Jumbo Box",
+          "price": "250.00",
+          "totalInventory": 2,
+          "image": "https://cdn.shopify.com/s/files/1/0804/9436/2856/files/2026-topps-series-2-baseball-jumbo-box.jpg?v=1798513159"
+        },
+        {
+          "handle": "2026-topps-series-2-baseball-mega-box",
+          "title": "2026 Topps Series 2 Baseball Mega Box",
+          "price": "85.00",
+          "totalInventory": 1,
+          "image": "https://cdn.shopify.com/s/files/1/0804/9436/2856/files/2026-topps-series-2-baseball-mega-box.jpg?v=1798513159"
+        },
+        {
+          "handle": "2026-27-mvp-hockey-hobby-box",
+          "title": "2026-27 MVP Hockey Hobby Box",
+          "price": "60.00",
+          "totalInventory": 2,
+          "image": "https://cdn.shopify.com/s/files/1/0804/9436/2856/files/2026-27-mvp-hockey-hobby-box.jpg?v=1798513159"
+        }
       ]
     }
   ]
