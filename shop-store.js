@@ -153,6 +153,37 @@
     return url.href;
   }
 
+  function reportBeginCheckout(cart) {
+    try {
+      if (typeof gtag !== "function") return;
+      const lines = cart && cart.lines ? cart.lines : [];
+      const items = [];
+      let value = 0;
+      lines.forEach(function (line) {
+        const price = Number(line && line.price);
+        const quantity = Number(line && line.quantity);
+        if (!Number.isFinite(quantity) || quantity <= 0) return;
+        const unitPrice = Number.isFinite(price) && price >= 0 ? price : 0;
+        value += unitPrice * quantity;
+        items.push({
+          item_id: String((line && (line.variantId || line.id)) || ""),
+          item_name: String((line && line.title) || "Item"),
+          price: unitPrice,
+          quantity: quantity,
+        });
+      });
+      if (!items.length) return;
+      gtag("event", "begin_checkout", {
+        send_to: "G-N5RHCMXCWV",
+        currency: "USD",
+        value: Math.round(value * 100) / 100,
+        items: items,
+      });
+    } catch (err) {
+      // Tracking must never block or break checkout.
+    }
+  }
+
   function createStorefrontAdapter() {
     return {
       preview: false,
@@ -219,7 +250,9 @@
         return cartResult(removed.cartLinesRemove);
       },
       checkout(cart) {
-        window.location.assign(checkoutUrl(cart));
+        const href = checkoutUrl(cart);
+        reportBeginCheckout(cart);
+        window.location.assign(href);
       },
     };
   }
