@@ -110,6 +110,7 @@
     cartError.hidden = true;
     const checkout = el("button", "primary-button", adapter.preview ? "Preview only" : "Checkout");
     checkout.type = "button";
+    checkout.hidden = true;
     const close = el("button", "secondary-button", "Close cart");
     close.type = "button";
     panel.append(cartTitle, cartPickup, cartLines, cartTotal, cartTax, cartError, checkout, close);
@@ -272,6 +273,7 @@
       if (!lines.length) cartLines.append(el("p", "shop-empty", "Your cart is empty."));
       cartTotal.textContent = lines.length ? "Subtotal " + money(total) : "";
       cartTax.hidden = !lines.length;
+      checkout.hidden = !lines.length;
     }
 
     function applyCart(cartState) {
