@@ -98,11 +98,15 @@
 
     const cart = el("div", "shop-cart");
     cart.setAttribute("role", "dialog");
+    cart.setAttribute("aria-modal", "true");
     cart.setAttribute("aria-label", "Cart");
     const panel = el("div", "shop-cart-panel");
+    const cartHead = el("div", "shop-cart-head");
     const cartTitle = el("h2", null, "Cart");
     const cartPickup = el("p", "pickup-note", "Pickup only at Commonwealth Cards. We'll email you when your order is ready.");
+    cartHead.append(cartTitle, cartPickup);
     const cartLines = el("div", "shop-cart-lines");
+    const cartFoot = el("div", "shop-cart-foot");
     const cartTotal = el("p", "shop-price");
     const cartTax = el("p", "shop-tax", "Tax calculated at checkout");
     cartTax.hidden = true;
@@ -113,7 +117,8 @@
     checkout.hidden = true;
     const close = el("button", "secondary-button", "Close cart");
     close.type = "button";
-    panel.append(cartTitle, cartPickup, cartLines, cartTotal, cartTax, cartError, checkout, close);
+    cartFoot.append(cartTotal, cartTax, cartError, checkout, close);
+    panel.append(cartHead, cartLines, cartFoot);
     cart.append(panel);
 
     root.append(hero, wrap, cart);
@@ -161,6 +166,8 @@
         });
         cats.append(button);
       });
+      const active = cats.querySelector('[aria-pressed="true"]');
+      if (active) active.scrollIntoView({ inline: "nearest", block: "nearest" });
     }
 
     function renderChips() {
@@ -191,10 +198,19 @@
       const button = el("button", "primary-button", "Add to cart");
       button.type = "button";
       button.addEventListener("click", function () {
+        button.disabled = true;
         adapter.addItem(product).then(function (cartState) {
           applyCart(cartState);
+          button.textContent = "Added";
           cart.classList.add("open");
-        }).catch(showError);
+          window.setTimeout(function () {
+            button.textContent = "Add to cart";
+            button.disabled = false;
+          }, 1200);
+        }).catch(function (err) {
+          button.disabled = false;
+          showError(err);
+        });
       });
       return button;
     }
@@ -219,6 +235,8 @@
           const img = document.createElement("img");
           img.src = product.image;
           img.alt = product.title;
+          img.loading = "lazy";
+          img.decoding = "async";
           photo.append(img);
           card.append(photo, el("h3", null, product.title), el("p", "shop-price", money(product.price)), addButton(product));
           grid.append(card);
@@ -315,8 +333,17 @@
       state.shown += PAGE_SIZE;
       renderResults();
     });
+    function closeCart() {
+      cart.classList.remove("open");
+    }
     cartButton.addEventListener("click", function () { cart.classList.add("open"); });
-    close.addEventListener("click", function () { cart.classList.remove("open"); });
+    close.addEventListener("click", closeCart);
+    cart.addEventListener("click", function (event) {
+      if (event.target === cart) closeCart();
+    });
+    document.addEventListener("keydown", function (event) {
+      if (event.key === "Escape" && cart.classList.contains("open")) closeCart();
+    });
     checkout.addEventListener("click", function () {
       try {
         adapter.checkout(state.cart);

@@ -969,6 +969,44 @@
       box-shadow: 0 0 28px rgba(20, 124, 255, 0.32);
     }
 
+
+    .shop-online-button {
+      display: none;
+    }
+
+    @media (max-width: 1120px) {
+      .nav {
+        gap: 12px;
+      }
+
+      .shop-online-button {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        flex: 0 0 auto;
+        min-height: 44px;
+        padding: 0 16px;
+        border-radius: 12px;
+        color: white;
+        background: linear-gradient(135deg, var(--blue-deep), var(--blue-bright));
+        box-shadow: 0 12px 30px rgba(0, 119, 255, 0.28);
+        font-weight: 900;
+        white-space: nowrap;
+        touch-action: manipulation;
+      }
+    }
+
+    @media (max-width: 420px) {
+      .nav {
+        gap: 8px;
+      }
+
+      .shop-online-button {
+        min-height: 40px;
+        padding: 0 10px;
+        font-size: 0.82rem;
+      }
+    }
   </style>
 </head>
 
@@ -986,6 +1024,8 @@
           <small>Sports • TCG • Collectibles</small>
         </span>
       </a>
+
+      <a class="shop-online-button" href="/shop.html">Shop Online</a>
 
       <nav class="nav-links" id="navLinks">
         <a href="/#collections">Collections</a>
