@@ -242,13 +242,17 @@
   color: white;
 }
 
+.shop-line-actions button:last-child {
+  padding: 0 14px;
+}
+
 @media (max-width: 1120px) {
   .shop-cart-button {
     position: fixed;
     left: 0;
     right: 0;
     bottom: 0;
-    z-index: 1100;
+    z-index: 900;
     width: 100%;
     min-height: calc(56px + env(safe-area-inset-bottom));
     padding: 0 16px env(safe-area-inset-bottom);
@@ -259,10 +263,20 @@
     box-shadow: 0 -8px 24px rgba(0, 0, 0, 0.35);
   }
 
-  #shop-app,
-  #visit,
   footer {
     padding-bottom: calc(72px + env(safe-area-inset-bottom));
+  }
+}
+
+@media (max-height: 520px) {
+  .shop-cart-panel {
+    overflow: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .shop-cart-lines {
+    flex: none;
+    overflow: visible;
   }
 }
 
@@ -296,12 +310,33 @@
     margin: 8px 0;
   }
 
+  .shop-cats {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    overflow-y: hidden;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: thin;
+  }
+
+  .shop-cats button,
+  .shop-chip {
+    flex: 0 0 auto;
+  }
+
   .shop-cats button,
   .shop-chip,
   .shop-cart-button {
     min-height: 44px;
     padding: 0 12px;
     font-size: 0.9rem;
+  }
+
+  .shop-line {
+    grid-template-columns: 1fr;
+  }
+
+  .shop-line-actions {
+    width: 100%;
   }
 
   .shop-controls {
@@ -324,7 +359,7 @@
     left: 0;
     right: 0;
     bottom: 0;
-    z-index: 1100;
+    z-index: 900;
     width: 100%;
     min-height: calc(56px + env(safe-area-inset-bottom));
     padding: 0 16px env(safe-area-inset-bottom);
@@ -333,12 +368,6 @@
     color: white;
     border-color: transparent;
     box-shadow: 0 -8px 24px rgba(0, 0, 0, 0.35);
-  }
-
-  #shop-app,
-  #visit,
-  footer {
-    padding-bottom: calc(72px + env(safe-area-inset-bottom));
   }
 
   .shop-cart-panel {

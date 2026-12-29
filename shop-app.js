@@ -166,6 +166,8 @@
         });
         cats.append(button);
       });
+      const active = cats.querySelector('[aria-pressed="true"]');
+      if (active) active.scrollIntoView({ inline: "nearest", block: "nearest" });
     }
 
     function renderChips() {
