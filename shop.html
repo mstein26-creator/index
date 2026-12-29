@@ -1,27 +1,16 @@
 <!--
-  ONLINE SHOP IS NOT FOR SALE YET.
+  Online shop for Commonwealth Cards.
 
-  SHOP_ENABLED in the script near the bottom of this file is false.
-  Leave it false until launch. While it is false, visitors only see the
-  "Online shop coming soon" page. The Storefront API is not called.
-
+  SHOP_ENABLED in the script near the bottom of this file is true.
   The shop groups in-stock products by product type into Poke Wax,
   Sports Wax, Magic The Gathering Wax, One Piece Wax, Poke Raw,
   Poke Graded, Sports Raw, Sports Graded, and Everything Else.
-  Store domain: https://dqi02z-jz.myshopify.com
-  The Headless public token stays empty in shop-store.js until go-live.
+  Storefront API: https://dqi02z-jz.myshopify.com
+  Checkout opens on https://shop.commonwealthcards.com, the primary Shopify domain.
+  The public Headless token is in shop-store.js.
   The Online Store password stays on.
 
-  Still needed before launch:
-  1. Add the Headless public token in shop-store.js at go-live.
-  2. Enable local pickup in Shopify. Online orders are pickup only.
-  3. Connect shop.commonwealthcards.com and make it the primary domain.
-  4. Set SHOP_ENABLED to true. That is the only switch.
-  5. Remove the noindex meta tag, add shop.html to the header and footer
-     navigation, and add it to sitemap.xml.
-
-  shop-preview.html uses the same renderer with saved preview data.
-  It is not linked from the navigation and it does not place orders.
+  Do not merge this branch until the owner says to publish it.
 
   Trade Night copy on this page says Friday, January 29, 2027, 6 to 10 PM.
   When that date changes, update it here too (see the note in index.html).
@@ -29,21 +18,28 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=AW-18531876142"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'AW-18531876142');
+  </script>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <title>Online Shop Coming Soon | Commonwealth Cards</title>
+  <title>Shop Sealed Wax and Singles | Commonwealth Cards</title>
   <meta
     name="description"
-    content="The Commonwealth Cards online shop is coming soon. Nothing on this page is for sale yet. Visit the shop in Stafford, VA, or come to Trade Night."
+    content="Shop in-stock sealed wax, graded cards, and singles from Commonwealth Cards in Stafford, VA. Online orders are for in-store pickup."
   />
-  <meta name="robots" content="noindex, follow" />
   <link rel="canonical" href="https://commonwealthcards.com/shop.html" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Commonwealth Cards" />
-  <meta property="og:title" content="Online Shop Coming Soon | Commonwealth Cards" />
+  <meta property="og:title" content="Shop Sealed Wax and Singles | Commonwealth Cards" />
   <meta
     property="og:description"
-    content="The Commonwealth Cards online shop is coming soon. Nothing on this page is for sale yet. Visit the shop in Stafford, VA, or come to Trade Night."
+    content="Shop in-stock sealed wax, graded cards, and singles from Commonwealth Cards in Stafford, VA. Online orders are for in-store pickup."
   />
   <meta property="og:url" content="https://commonwealthcards.com/shop.html" />
   <meta property="og:image" content="https://commonwealthcards.com/common-wealth-logo.jpg" />
@@ -1285,6 +1281,7 @@
 
       <nav class="nav-links" id="navLinks" aria-label="Primary">
         <a href="/#collections">Collections</a>
+        <a href="/shop.html" aria-current="page">Shop</a>
         <a href="/#grading">Grading</a>
         <a href="/trade-night.html">Trade Night</a>
         <a href="/#shows">Upcoming Shows</a>
@@ -1561,6 +1558,7 @@
       <div>
         <h4>Explore</h4>
         <a href="/#collections">Collections</a>
+        <a href="/shop.html" aria-current="page">Shop</a>
         <a href="/#grading">Grading</a>
         <a href="/trade-night.html">Trade Night</a>
         <a href="/#shows">Upcoming Shows</a>
@@ -1598,13 +1596,12 @@
   <script src="shop-app.js"></script>
   <script>
     // Only switch. false = coming soon, no Storefront API requests.
-    const SHOP_ENABLED = false;
+    const SHOP_ENABLED = true;
 
     if (SHOP_ENABLED) {
-      document.getElementById("shop-hero-soon").hidden = true;
-      document.getElementById("shop-hero-live").hidden = false;
+      document.querySelector(".hero").hidden = true;
+      document.querySelector(".stat-strip").hidden = true;
       document.getElementById("shop-coming-soon").hidden = true;
-      document.getElementById("categories").hidden = true;
       const app = document.getElementById("shop-app");
       app.hidden = false;
       CWCShopApp.start({
@@ -1615,6 +1612,7 @@
   </script>
 
   <script src="signup.js"></script>
+  <script src="ads-conversions.js"></script>
   <script>
     const menuButton = document.getElementById("menuButton");
     const navLinks = document.getElementById("navLinks");

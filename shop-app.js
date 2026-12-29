@@ -1,4 +1,4 @@
-/* Shared shop renderer for shop.html and shop-preview.html. */
+/* Shop renderer for shop.html. */
 (function (global) {
   const SECTIONS = [
     { id: "poke-wax", label: "Poke Wax", types: ["Pokémon Sealed"] },
@@ -104,13 +104,15 @@
     const cartPickup = el("p", "pickup-note", "Pickup only at Commonwealth Cards. We'll email you when your order is ready.");
     const cartLines = el("div", "shop-cart-lines");
     const cartTotal = el("p", "shop-price");
+    const cartTax = el("p", "shop-tax", "Tax calculated at checkout");
+    cartTax.hidden = true;
     const cartError = el("p", "shop-error");
     cartError.hidden = true;
     const checkout = el("button", "primary-button", adapter.preview ? "Preview only" : "Checkout");
     checkout.type = "button";
     const close = el("button", "secondary-button", "Close cart");
     close.type = "button";
-    panel.append(cartTitle, cartPickup, cartLines, cartTotal, cartError, checkout, close);
+    panel.append(cartTitle, cartPickup, cartLines, cartTotal, cartTax, cartError, checkout, close);
     cart.append(panel);
 
     root.append(hero, wrap, cart);
@@ -189,8 +191,7 @@
       button.type = "button";
       button.addEventListener("click", function () {
         adapter.addItem(product).then(function (cartState) {
-          state.cart = cartState;
-          renderCart();
+          applyCart(cartState);
           cart.classList.add("open");
         }).catch(showError);
       });
@@ -239,6 +240,7 @@
       const lines = state.cart.lines || [];
       const count = lines.reduce(function (sum, line) { return sum + line.quantity; }, 0);
       cartButton.textContent = count ? "Cart (" + count + ")" : "Cart";
+      cartButton.setAttribute("aria-label", count ? "Cart, " + count + " items" : "Cart");
       cartLines.replaceChildren();
       let total = 0;
       lines.forEach(function (line) {
@@ -255,29 +257,31 @@
         minus.setAttribute("aria-label", "Decrease quantity");
         plus.setAttribute("aria-label", "Increase quantity");
         minus.addEventListener("click", function () {
-          adapter.setQuantity(line.id, line.quantity - 1).then(function (cartState) {
-            state.cart = cartState;
-            renderCart();
-          }).catch(showError);
+          adapter.setQuantity(line.id, line.quantity - 1).then(applyCart).catch(showError);
         });
         plus.addEventListener("click", function () {
-          adapter.setQuantity(line.id, line.quantity + 1).then(function (cartState) {
-            state.cart = cartState;
-            renderCart();
-          }).catch(showError);
+          adapter.setQuantity(line.id, line.quantity + 1).then(applyCart).catch(showError);
         });
         remove.addEventListener("click", function () {
-          adapter.removeItem(line.id).then(function (cartState) {
-            state.cart = cartState;
-            renderCart();
-          }).catch(showError);
+          adapter.removeItem(line.id).then(applyCart).catch(showError);
         });
         actions.append(minus, qty, plus, remove);
         row.append(info, actions);
         cartLines.append(row);
       });
       if (!lines.length) cartLines.append(el("p", "shop-empty", "Your cart is empty."));
-      cartTotal.textContent = lines.length ? "Total " + money(total) : "";
+      cartTotal.textContent = lines.length ? "Subtotal " + money(total) : "";
+      cartTax.hidden = !lines.length;
+    }
+
+    function applyCart(cartState) {
+      state.cart = cartState || { lines: [] };
+      renderCart();
+      if (state.cart.warning) showError({ message: state.cart.warning });
+      else {
+        cartError.hidden = true;
+        error.hidden = true;
+      }
     }
 
     function showError(err) {

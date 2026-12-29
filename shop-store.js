@@ -1,11 +1,11 @@
 /* Commonwealth Cards shop data and cart.
- * The Headless public token is supplied at go-live. Leave it empty until then.
+ * STOREFRONT_TOKEN is the public Headless Storefront token. It is safe in the browser.
  * This file never logs the token.
  */
 (function (global) {
   const STORE_DOMAIN = "https://dqi02z-jz.myshopify.com";
   const API_VERSION = "2026-10";
-  const STOREFRONT_TOKEN = "";
+  const STOREFRONT_TOKEN = "1cac57c4a88c918e6713abe8543fd38e";
   const CART_KEY = "cwc-shop-cart-id";
 
   const PRODUCTS_QUERY = `query ShopProducts($cursor: String) {
@@ -47,16 +47,16 @@
 
   const CART_QUERY = `query ShopCart($id: ID!) { cart(id: $id) { ${CART_FIELDS} } }`;
   const CART_CREATE = `mutation ShopCartCreate($input: CartInput!) {
-    cartCreate(input: $input) { cart { ${CART_FIELDS} } userErrors { field message } }
+    cartCreate(input: $input) { cart { ${CART_FIELDS} } userErrors { field message } warnings { code message } }
   }`;
   const CART_ADD = `mutation ShopCartLinesAdd($cartId: ID!, $lines: [CartLineInput!]!) {
-    cartLinesAdd(cartId: $cartId, lines: $lines) { cart { ${CART_FIELDS} } userErrors { field message } }
+    cartLinesAdd(cartId: $cartId, lines: $lines) { cart { ${CART_FIELDS} } userErrors { field message } warnings { code message } }
   }`;
   const CART_UPDATE = `mutation ShopCartLinesUpdate($cartId: ID!, $lines: [CartLineUpdateInput!]!) {
-    cartLinesUpdate(cartId: $cartId, lines: $lines) { cart { ${CART_FIELDS} } userErrors { field message } }
+    cartLinesUpdate(cartId: $cartId, lines: $lines) { cart { ${CART_FIELDS} } userErrors { field message } warnings { code message } }
   }`;
   const CART_REMOVE = `mutation ShopCartLinesRemove($cartId: ID!, $lineIds: [ID!]!) {
-    cartLinesRemove(cartId: $cartId, lineIds: $lineIds) { cart { ${CART_FIELDS} } userErrors { field message } }
+    cartLinesRemove(cartId: $cartId, lineIds: $lineIds) { cart { ${CART_FIELDS} } userErrors { field message } warnings { code message } }
   }`;
 
   function buyerIdentity() {
@@ -128,6 +128,30 @@
     }
   }
 
+  function cartResult(payload) {
+    userError(payload);
+    const cart = cartFromApi(payload && payload.cart);
+    const warnings = ((payload && payload.warnings) || [])
+      .map(function (warning) { return warning && warning.message; })
+      .filter(Boolean);
+    if (warnings.length) cart.warning = warnings[0];
+    return cart;
+  }
+
+  function checkoutUrl(cart) {
+    if (!cart || !cart.checkoutUrl) throw new Error("Checkout is not ready.");
+    let url;
+    try {
+      url = new URL(cart.checkoutUrl);
+    } catch (err) {
+      throw new Error("Checkout is not ready.");
+    }
+    if (url.protocol !== "https:") throw new Error("Checkout is not ready.");
+    // The Online Store password stays on. This channel keeps checkout off the password page.
+    if (!url.searchParams.has("channel")) url.searchParams.set("channel", "headless-storefronts");
+    return url.href;
+  }
+
   function createStorefrontAdapter() {
     return {
       preview: false,
@@ -166,15 +190,13 @@
               buyerIdentity: buyerIdentity(),
             },
           });
-          userError(created.cartCreate);
-          cart = cartFromApi(created.cartCreate.cart);
+          cart = cartResult(created.cartCreate);
         } else {
           const added = await storefront(CART_ADD, {
             cartId: cart.id,
             lines: [{ quantity: 1, merchandiseId: product.variantId }],
           });
-          userError(added.cartLinesAdd);
-          cart = cartFromApi(added.cartLinesAdd.cart);
+          cart = cartResult(added.cartLinesAdd);
         }
         localStorage.setItem(CART_KEY, cart.id);
         return cart;
@@ -187,19 +209,16 @@
           cartId: id,
           lines: [{ id: lineId, quantity: quantity }],
         });
-        userError(updated.cartLinesUpdate);
-        return cartFromApi(updated.cartLinesUpdate.cart);
+        return cartResult(updated.cartLinesUpdate);
       },
       async removeItem(lineId) {
         const id = localStorage.getItem(CART_KEY);
         if (!id) return { id: null, checkoutUrl: null, lines: [] };
         const removed = await storefront(CART_REMOVE, { cartId: id, lineIds: [lineId] });
-        userError(removed.cartLinesRemove);
-        return cartFromApi(removed.cartLinesRemove.cart);
+        return cartResult(removed.cartLinesRemove);
       },
       checkout(cart) {
-        if (!cart || !cart.checkoutUrl) throw new Error("Checkout is not ready.");
-        window.location.assign(cart.checkoutUrl);
+        window.location.assign(checkoutUrl(cart));
       },
     };
   }
